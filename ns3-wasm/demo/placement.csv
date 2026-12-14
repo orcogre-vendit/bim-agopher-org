@@ -1,0 +1,309 @@
+address,label,role,floor,floor_number,x_m,y_m,z_m,capabilities
+T00,T01-01,terminal,1F S.L,1,7.259,-23.438,2.1,source
+T01,T01-02,terminal,1F S.L,1,4.259,1.312,2.1,source
+T02,T01-03,terminal,1F S.L,1,-17.491,1.312,2.1,source
+T03,T01-04,terminal,1F S.L,1,-18.991,-24.188,2.1,source
+T04,T01-05,terminal,1F S.L,1,32.009,-30.938,2.1,source
+T05,T01-06,terminal,1F S.L,1,-5.491,-24.188,2.1,source
+T06,T01-07,terminal,1F S.L,1,4.259,-11.438,2.1,source
+T07,T01-08,terminal,1F S.L,1,17.759,-26.438,2.1,source
+T08,T01-09,terminal,1F S.L,1,-6.991,-0.938,2.1,source
+T09,T01-10,terminal,1F S.L,1,14.009,-17.438,2.1,source
+T0A,T01-11,terminal,1F S.L,1,33.509,-22.688,2.1,source
+T0B,T01-12,terminal,1F S.L,1,-15.241,-16.688,2.1,source
+T0C,T01-13,terminal,1F S.L,1,-1.741,-16.688,2.1,source
+T0D,T01-14,terminal,1F S.L,1,25.259,-27.188,2.1,source
+T0E,T01-15,terminal,1F S.L,1,-12.991,-6.188,2.1,source
+T0F,T01-16,terminal,1F S.L,1,-2.491,-7.688,2.1,source
+T10,T01-17,terminal,1F S.L,1,-12.241,-23.438,2.1,source
+T11,T01-18,terminal,1F S.L,1,5.759,-17.438,2.1,source
+T12,T01-19,terminal,1F S.L,1,20.009,-20.438,2.1,source
+T13,T01-20,terminal,1F S.L,1,1.259,-24.188,2.1,source
+T14,T02-01,terminal,2F S.L,2,-17.261,0.972,5.2,source
+T15,T02-02,terminal,2F S.L,2,1.489,0.972,5.2,source
+T16,T02-03,terminal,2F S.L,2,-18.761,-24.528,5.2,source
+T17,T02-04,terminal,2F S.L,2,32.239,-30.528,5.2,source
+T18,T02-05,terminal,2F S.L,2,14.989,-26.028,5.2,source
+T19,T02-06,terminal,2F S.L,2,-8.261,-5.028,5.2,source
+T1A,T02-07,terminal,2F S.L,2,-0.011,-24.528,5.2,source
+T1B,T02-08,terminal,2F S.L,2,0.739,-9.528,5.2,source
+T1C,T02-09,terminal,2F S.L,2,33.739,-20.778,5.2,source
+T1D,T02-10,terminal,2F S.L,2,-9.011,-24.528,5.2,source
+T1E,T02-11,terminal,2F S.L,2,23.239,-28.278,5.2,source
+T1F,T02-12,terminal,2F S.L,2,-15.011,-17.028,5.2,source
+T20,T02-13,terminal,2F S.L,2,16.489,-18.528,5.2,source
+T21,T02-14,terminal,2F S.L,2,7.489,-23.778,5.2,source
+T22,T02-15,terminal,2F S.L,2,0.739,-17.028,5.2,source
+T23,T02-16,terminal,2F S.L,2,-12.761,-10.278,5.2,source
+T24,T02-17,terminal,2F S.L,2,-5.261,0.972,5.2,source
+T25,T02-18,terminal,2F S.L,2,28.489,-24.528,5.2,source
+T26,T02-19,terminal,2F S.L,2,-11.261,0.222,5.2,source
+T27,T02-20,terminal,2F S.L,2,-5.261,-10.278,5.2,source
+T28,T03-01,terminal,3F S.L,3,4.719,1.382,8,source
+T29,T03-02,terminal,3F S.L,3,-17.031,1.382,8,source
+T2A,T03-03,terminal,3F S.L,3,-5.158,-24.091,8,source
+T2B,T03-04,terminal,3F S.L,3,-18.531,-24.868,8,source
+T2C,T03-05,terminal,3F S.L,3,32.469,-30.868,8,source
+T2D,T03-06,terminal,3F S.L,3,4.719,-10.618,8,source
+T2E,T03-07,terminal,3F S.L,3,8.912,-19.748,8,source
+T2F,T03-08,terminal,3F S.L,3,-2.031,-24.868,8,source
+T30,T03-09,terminal,3F S.L,3,19.719,-27.118,8,source
+T31,T03-10,terminal,3F S.L,3,15.969,-18.118,8,source
+T32,T03-11,terminal,3F S.L,3,-15.531,-16.618,8,source
+T33,T03-12,terminal,3F S.L,3,-10.281,-23.368,8,source
+T34,T03-13,terminal,3F S.L,3,-12.531,-7.618,8,source
+T35,T03-14,terminal,3F S.L,3,33.969,-21.868,8,source
+T36,T03-15,terminal,3F S.L,3,3.219,-18.868,8,source
+T37,T03-16,terminal,3F S.L,3,-2.031,-9.118,8,source
+T38,T03-17,terminal,3F S.L,3,27.219,-26.368,8,source
+T39,T03-18,terminal,3F S.L,3,9.219,-16.618,8,source
+T3A,T03-19,terminal,3F S.L,3,2.469,-4.618,8,source
+T3B,T03-20,terminal,3F S.L,3,-11.031,-0.118,8,source
+T3C,T04-01,terminal,4F S.L,4,4.199,1.042,10.8,source
+T3D,T04-02,terminal,4F S.L,4,-17.551,1.042,10.8,source
+T3E,T04-03,terminal,4F S.L,4,7.949,-23.708,10.8,source
+T3F,T04-04,terminal,4F S.L,4,32.699,-30.458,10.8,source
+T40,T04-05,terminal,4F S.L,4,-19.051,-24.458,10.8,source
+T41,T04-06,terminal,4F S.L,4,3.449,-11.708,10.8,source
+T42,T04-07,terminal,4F S.L,4,-7.051,-4.958,10.8,source
+T43,T04-08,terminal,4F S.L,4,17.699,-26.708,10.8,source
+T44,T04-09,terminal,4F S.L,4,34.199,-20.708,10.8,source
+T45,T04-10,terminal,4F S.L,4,-1.801,-24.458,10.8,source
+T46,T04-11,terminal,4F S.L,4,14.699,-17.708,10.8,source
+T47,T04-12,terminal,4F S.L,4,-13.051,-10.208,10.8,source
+T48,T04-13,terminal,4F S.L,4,-10.801,-24.458,10.8,source
+T49,T04-14,terminal,4F S.L,4,-16.801,-16.958,10.8,source
+T4A,T04-15,terminal,4F S.L,4,25.949,-26.708,10.8,source
+T4B,T04-16,terminal,4F S.L,4,-3.301,1.042,10.8,source
+T4C,T04-17,terminal,4F S.L,4,0.449,-4.958,10.8,source
+T4D,T04-18,terminal,4F S.L,4,-1.051,-16.958,10.8,source
+T4E,T04-19,terminal,4F S.L,4,-10.801,1.042,10.8,source
+T4F,T04-20,terminal,4F S.L,4,7.949,-16.958,10.8,source
+P11,EDGE-05,edge_router,5F S.L,5,11.084,-19.15,14.2,relay|gateway
+T50,T05-01,terminal,5F S.L,5,-17.321,1.452,13.6,source
+T51,T05-02,terminal,5F S.L,5,2.179,1.452,13.6,source
+T52,T05-03,terminal,5F S.L,5,-18.821,-24.798,13.6,source
+T53,T05-04,terminal,5F S.L,5,32.179,-30.798,13.6,source
+T54,T05-05,terminal,5F S.L,5,16.429,-26.298,13.6,source
+T55,T05-06,terminal,5F S.L,5,-0.071,-24.798,13.6,source
+T56,T05-07,terminal,5F S.L,5,-7.571,-4.548,13.6,source
+T57,T05-08,terminal,5F S.L,5,-0.071,-11.298,13.6,source
+T58,T05-09,terminal,5F S.L,5,-17.321,-16.548,13.6,source
+T59,T05-10,terminal,5F S.L,5,-10.571,-24.798,13.6,source
+T5A,T05-11,terminal,5F S.L,5,24.679,-27.798,13.6,source
+T5B,T05-12,terminal,5F S.L,5,18.679,-18.798,13.6,source
+T5C,T05-13,terminal,5F S.L,5,33.679,-22.548,13.6,source
+T5D,T05-14,terminal,5F S.L,5,7.429,-24.048,13.6,source
+T5E,T05-15,terminal,5F S.L,5,-12.821,-10.548,13.6,source
+T5F,T05-16,terminal,5F S.L,5,4.429,-5.298,13.6,source
+T60,T05-17,terminal,5F S.L,5,1.429,-18.048,13.6,source
+T61,T05-18,terminal,5F S.L,5,-4.571,1.452,13.6,source
+T62,T05-19,terminal,5F S.L,5,-11.321,0.702,13.6,source
+T63,T05-20,terminal,5F S.L,5,-5.321,-21.798,13.6,source
+T64,T06-01,terminal,6F S.L,6,4.659,1.112,16.4,source
+T65,T06-02,terminal,6F S.L,6,-17.091,1.112,16.4,source
+T66,T06-03,terminal,6F S.L,6,7.659,-23.638,16.4,source
+T67,T06-04,terminal,6F S.L,6,-18.591,-24.388,16.4,source
+T68,T06-05,terminal,6F S.L,6,32.409,-31.138,16.4,source
+T69,T06-06,terminal,6F S.L,6,4.659,-10.888,16.4,source
+T6A,T06-07,terminal,6F S.L,6,-5.841,-3.388,16.4,source
+T6B,T06-08,terminal,6F S.L,6,-2.841,-24.388,16.4,source
+T6C,T06-09,terminal,6F S.L,6,17.409,-26.638,16.4,source
+T6D,T06-10,terminal,6F S.L,6,33.909,-20.638,16.4,source
+T6E,T06-11,terminal,6F S.L,6,14.409,-17.638,16.4,source
+T6F,T06-12,terminal,6F S.L,6,-14.841,-16.888,16.4,source
+T70,T06-13,terminal,6F S.L,6,25.659,-26.638,16.4,source
+T71,T06-14,terminal,6F S.L,6,-12.591,-9.388,16.4,source
+T72,T06-15,terminal,6F S.L,6,0.909,-17.638,16.4,source
+T73,T06-16,terminal,6F S.L,6,-11.091,-23.638,16.4,source
+T74,T06-17,terminal,6F S.L,6,-2.091,-9.388,16.4,source
+T75,T06-18,terminal,6F S.L,6,7.659,-16.888,16.4,source
+T76,T06-19,terminal,6F S.L,6,2.409,-4.888,16.4,source
+T77,T06-20,terminal,6F S.L,6,-11.841,-2.638,16.4,source
+T78,T07-01,terminal,7F S.L,7,4.139,1.522,19.2,source
+T79,T07-02,terminal,7F S.L,7,-16.861,1.522,19.2,source
+T7A,T07-03,terminal,7F S.L,7,8.639,-23.978,19.2,source
+T7B,T07-04,terminal,7F S.L,7,32.639,-30.728,19.2,source
+T7C,T07-05,terminal,7F S.L,7,-19.111,-24.728,19.2,source
+T7D,T07-06,terminal,7F S.L,7,3.389,-11.978,19.2,source
+T7E,T07-07,terminal,7F S.L,7,-7.111,-4.478,19.2,source
+T7F,T07-08,terminal,7F S.L,7,20.639,-27.728,19.2,source
+T80,T07-09,terminal,7F S.L,7,-1.861,-24.728,19.2,source
+T81,T07-10,terminal,7F S.L,7,16.889,-18.728,19.2,source
+T82,T07-11,terminal,7F S.L,7,-17.611,-16.478,19.2,source
+T83,T07-12,terminal,7F S.L,7,-10.861,-24.728,19.2,source
+T84,T07-13,terminal,7F S.L,7,-13.111,-9.728,19.2,source
+T85,T07-14,terminal,7F S.L,7,34.139,-20.978,19.2,source
+T86,T07-15,terminal,7F S.L,7,9.389,-16.478,19.2,source
+T87,T07-16,terminal,7F S.L,7,0.389,-5.228,19.2,source
+T88,T07-17,terminal,7F S.L,7,-3.361,1.522,19.2,source
+T89,T07-18,terminal,7F S.L,7,-1.111,-17.228,19.2,source
+T8A,T07-19,terminal,7F S.L,7,27.389,-26.228,19.2,source
+T8B,T07-20,terminal,7F S.L,7,-4.861,-11.228,19.2,source
+P12,EDGE-08,edge_router,8F S.L,8,11.177,-19.261,22.6,relay|gateway
+T8C,T08-01,terminal,8F S.L,8,-17.381,1.182,22,source
+T8D,T08-02,terminal,8F S.L,8,2.119,1.182,22,source
+T8E,T08-03,terminal,8F S.L,8,32.119,-31.068,22,source
+T8F,T08-04,terminal,8F S.L,8,-18.881,-24.318,22,source
+T90,T08-05,terminal,8F S.L,8,17.119,-26.568,22,source
+T91,T08-06,terminal,8F S.L,8,-7.631,-4.818,22,source
+T92,T08-07,terminal,8F S.L,8,-0.131,-24.318,22,source
+T93,T08-08,terminal,8F S.L,8,-0.131,-11.568,22,source
+T94,T08-09,terminal,8F S.L,8,16.369,-18.318,22,source
+T95,T08-10,terminal,8F S.L,8,25.369,-26.568,22,source
+T96,T08-11,terminal,8F S.L,8,33.619,-22.818,22,source
+T97,T08-12,terminal,8F S.L,8,-16.631,-16.818,22,source
+T98,T08-13,terminal,8F S.L,8,-10.631,-24.318,22,source
+T99,T08-14,terminal,8F S.L,8,-12.881,-10.068,22,source
+T9A,T08-15,terminal,8F S.L,8,4.369,-5.568,22,source
+T9B,T08-16,terminal,8F S.L,8,9.619,-23.568,22,source
+T9C,T08-17,terminal,8F S.L,8,-4.631,1.182,22,source
+T9D,T08-18,terminal,8F S.L,8,-1.631,-17.568,22,source
+T9E,T08-19,terminal,8F S.L,8,-11.381,0.432,22,source
+T9F,T08-20,terminal,8F S.L,8,21.619,-21.318,22,source
+TA0,T09-01,terminal,9F S.L,9,4.599,1.592,24.8,source
+TA1,T09-02,terminal,9F S.L,9,-17.151,1.592,24.8,source
+TA2,T09-03,terminal,9F S.L,9,9.099,-23.908,24.8,source
+TA3,T09-04,terminal,9F S.L,9,-18.651,-24.658,24.8,source
+TA4,T09-05,terminal,9F S.L,9,32.349,-30.658,24.8,source
+TA5,T09-06,terminal,9F S.L,9,4.599,-10.408,24.8,source
+TA6,T09-07,terminal,9F S.L,9,-5.901,-2.908,24.8,source
+TA7,T09-08,terminal,9F S.L,9,-2.151,-24.658,24.8,source
+TA8,T09-09,terminal,9F S.L,9,20.349,-27.658,24.8,source
+TA9,T09-10,terminal,9F S.L,9,17.349,-18.658,24.8,source
+TAA,T09-11,terminal,9F S.L,9,-15.651,-16.408,24.8,source
+TAB,T09-12,terminal,9F S.L,9,-10.401,-23.158,24.8,source
+TAC,T09-13,terminal,9F S.L,9,-12.651,-7.408,24.8,source
+TAD,T09-14,terminal,9F S.L,9,33.849,-22.408,24.8,source
+TAE,T09-15,terminal,9F S.L,9,0.849,-17.158,24.8,source
+TAF,T09-16,terminal,9F S.L,9,9.849,-16.408,24.8,source
+TB0,T09-17,terminal,9F S.L,9,-2.151,-8.908,24.8,source
+TB1,T09-18,terminal,9F S.L,9,27.099,-26.158,24.8,source
+TB2,T09-19,terminal,9F S.L,9,2.349,-4.408,24.8,source
+TB3,T09-20,terminal,9F S.L,9,-11.901,-1.408,24.8,source
+P13,EDGE-10,edge_router,10F S.L,10,11.149,-19.527,28.2,relay|gateway
+TB4,T10-01,terminal,10F S.L,10,4.079,1.252,27.6,source
+TB5,T10-02,terminal,10F S.L,10,-19.171,-24.248,27.6,source
+TB6,T10-03,terminal,10F S.L,10,-16.921,1.252,27.6,source
+TB7,T10-04,terminal,10F S.L,10,-2.671,-24.248,27.6,source
+TB8,T10-05,terminal,10F S.L,10,32.579,-30.998,27.6,source
+TB9,T10-06,terminal,10F S.L,10,16.829,-26.498,27.6,source
+TBA,T10-07,terminal,10F S.L,10,-6.421,-0.998,27.6,source
+TBB,T10-08,terminal,10F S.L,10,1.079,-9.998,27.6,source
+TBC,T10-09,terminal,10F S.L,10,-10.921,-21.248,27.6,source
+TBD,T10-10,terminal,10F S.L,10,25.079,-27.248,27.6,source
+TBE,T10-11,terminal,10F S.L,10,16.829,-18.248,27.6,source
+TBF,T10-12,terminal,10F S.L,10,34.079,-21.248,27.6,source
+TC0,T10-13,terminal,10F S.L,10,-13.171,-5.498,27.6,source
+TC1,T10-14,terminal,10F S.L,10,-17.671,-16.748,27.6,source
+TC2,T10-15,terminal,10F S.L,10,4.829,-23.498,27.6,source
+TC3,T10-16,terminal,10F S.L,10,-2.671,-16.748,27.6,source
+TC4,T10-17,terminal,10F S.L,10,11.579,-22.748,27.6,source
+TC5,T10-18,terminal,10F S.L,10,-0.421,-3.248,27.6,source
+TC6,T10-19,terminal,10F S.L,10,-5.671,-6.998,27.6,source
+TC7,T10-20,terminal,10F S.L,10,21.329,-22.748,27.6,source
+P14,엣지 라우터-P14,edge_router,1F S.L,1,11.488,-17.272,2.7,relay|gateway
+P15,엣지 라우터-P15,edge_router,1F S.L,1,-9.638,-13.765,2.7,relay|gateway
+P16,엣지 라우터-P16,edge_router,1F S.L,1,26.146,-15.441,2.7,relay|gateway
+P10,엣지 라우터-P10,edge_router,2F S.L,2,11.113,-19.417,5.8,relay|gateway
+P17,엣지 라우터-P17,edge_router,2F S.L,2,26.126,-15.275,5.8,relay|gateway
+P18,엣지 라우터-P18,edge_router,2F S.L,2,-9.827,-13.783,5.8,relay|gateway
+P19,엣지 라우터-P19,edge_router,3F S.L,3,-9.735,-14.157,8.6,relay|gateway
+P1A,엣지 라우터-P1A,edge_router,3F S.L,3,11.079,-19.373,8.6,relay|gateway
+P1B,엣지 라우터-P1B,edge_router,3F S.L,3,25.996,-15.881,8.6,relay|gateway
+P1C,엣지 라우터-P1C,edge_router,4F S.L,4,-9.922,-14.12,11.4,relay|gateway
+P1D,엣지 라우터-P1D,edge_router,4F S.L,4,11.018,-19.043,11.4,relay|gateway
+P1E,엣지 라우터-P1E,edge_router,4F S.L,4,26.133,-15.72,11.4,relay|gateway
+P1F,엣지 라우터-P1F,edge_router,5F S.L,5,-10.032,-13.597,14.2,relay|gateway
+P20,엣지 라우터-P20,edge_router,5F S.L,5,26.236,-15.747,14.2,relay|gateway
+P21,엣지 라우터-P21,edge_router,6F S.L,6,-9.974,-13.997,17,relay|gateway
+P22,엣지 라우터-P22,edge_router,6F S.L,6,11.228,-19.45,17,relay|gateway
+P23,엣지 라우터-P23,edge_router,6F S.L,6,26.103,-15.91,17,relay|gateway
+P24,엣지 라우터-P24,edge_router,7F S.L,7,-9.828,-14.163,19.8,relay|gateway
+P25,엣지 라우터-P25,edge_router,7F S.L,7,11.078,-19.868,19.8,relay|gateway
+P26,엣지 라우터-P26,edge_router,7F S.L,7,26.275,-15.84,19.8,relay|gateway
+P27,엣지 라우터-P27,edge_router,8F S.L,8,-9.799,-14.032,22.6,relay|gateway
+P28,엣지 라우터-P28,edge_router,8F S.L,8,25.862,-15.865,22.6,relay|gateway
+P29,엣지 라우터-P29,edge_router,9F S.L,9,-9.639,-13.844,25.4,relay|gateway
+P2A,엣지 라우터-P2A,edge_router,9F S.L,9,11.235,-19.453,25.4,relay|gateway
+P2B,엣지 라우터-P2B,edge_router,9F S.L,9,26.096,-15.968,25.4,relay|gateway
+P2C,엣지 라우터-P2C,edge_router,10F S.L,10,26.055,-15.659,28.2,relay|gateway
+P2D,엣지 라우터-P2D,edge_router,10F S.L,10,-9.719,-14.153,28.2,relay|gateway
+P30,EDGE-B3-33,edge_router,지하 3층,-3,17.967,-100.364,-9.69,relay|gateway
+TC8,TB3-01,terminal,지하 3층,-3,29.967,-59.114,-10.29,source
+TC9,TB3-02,terminal,지하 3층,-3,-33.033,-34.364,-10.29,source
+TCA,TB3-03,terminal,지하 3층,-3,5.967,-41.114,-10.29,source
+TCB,TB3-04,terminal,지하 3층,-3,8.217,-74.864,-10.29,source
+TCC,TB3-05,terminal,지하 3층,-3,36.717,-36.614,-10.29,source
+TCD,TB3-06,terminal,지하 3층,-3,-14.283,-42.614,-10.29,source
+TCE,TB3-07,terminal,지하 3층,-3,8.967,-23.114,-10.29,source
+TCF,TB3-08,terminal,지하 3층,-3,1.467,-58.364,-10.29,source
+TD0,TB3-09,terminal,지하 3층,-3,22.467,-83.864,-10.29,source
+TD1,TB3-10,terminal,지하 3층,-3,-28.533,-50.864,-10.29,source
+TD2,TB3-11,terminal,지하 3층,-3,-18.033,-26.864,-10.29,source
+TD3,TB3-12,terminal,지하 3층,-3,21.717,-44.864,-10.29,source
+TD4,TB3-13,terminal,지하 3층,-3,-12.033,0.886,-10.29,source
+TD5,TB3-14,terminal,지하 3층,-3,22.467,-29.864,-10.29,source
+TD6,TB3-15,terminal,지하 3층,-3,15.717,-62.114,-10.29,source
+TD7,TB3-16,terminal,지하 3층,-3,-3.783,-29.864,-10.29,source
+TD8,TB3-17,terminal,지하 3층,-3,-5.283,-71.864,-10.29,source
+TD9,TB3-18,terminal,지하 3층,-3,9.717,-89.114,-10.29,source
+P32,EDGE-B2-35,edge_router,지하 2층,-2,-9.735,-14.244,-6.4,relay|gateway
+P33,EDGE-B2-36,edge_router,지하 2층,-2,25.819,-15.473,-6.4,relay|gateway
+P34,EDGE-B2-37,edge_router,지하 2층,-2,17.701,-99.559,-6.4,relay|gateway
+TDA,TB2-01,terminal,지하 2층,-2,28.951,-59.809,-7,source
+TDB,TB2-02,terminal,지하 2층,-2,-32.549,-35.809,-7,source
+TDC,TB2-03,terminal,지하 2층,-2,5.701,-42.559,-7,source
+TDD,TB2-04,terminal,지하 2층,-2,8.701,-75.559,-7,source
+TDE,TB2-05,terminal,지하 2층,-2,35.701,-38.809,-7,source
+TDF,TB2-06,terminal,지하 2층,-2,4.201,0.941,-7,source
+TE0,TB2-07,terminal,지하 2층,-2,-13.799,-44.059,-7,source
+TE1,TB2-08,terminal,지하 2층,-2,9.451,-23.809,-7,source
+TE2,TB2-09,terminal,지하 2층,-2,1.951,-59.809,-7,source
+TE3,TB2-10,terminal,지하 2층,-2,-12.299,-0.559,-7,source
+TE4,TB2-11,terminal,지하 2층,-2,-28.049,-51.559,-7,source
+TE5,TB2-12,terminal,지하 2층,-2,-21.299,-23.809,-7,source
+TE6,TB2-13,terminal,지하 2층,-2,22.201,-83.809,-7,source
+TE7,TB2-14,terminal,지하 2층,-2,21.451,-45.559,-7,source
+TE8,TB2-15,terminal,지하 2층,-2,-4.799,-31.309,-7,source
+TE9,TB2-16,terminal,지하 2층,-2,-4.799,-72.559,-7,source
+TEA,TB2-17,terminal,지하 2층,-2,15.451,-62.809,-7,source
+TEB,TB2-18,terminal,지하 2층,-2,21.451,-31.309,-7,source
+P36,EDGE-B1-39,edge_router,지하 1층,-1,-9.758,-13.895,-3.1,relay|gateway
+P37,EDGE-B1-40,edge_router,지하 1층,-1,25.452,-15.611,-3.1,relay|gateway
+P38,EDGE-B1-41,edge_router,지하 1층,-1,17.677,-99.544,-3.1,relay|gateway
+TEC,TB1-01,terminal,지하 1층,-1,29.677,-59.794,-3.7,source
+TED,TB1-02,terminal,지하 1층,-1,-32.573,-33.544,-3.7,source
+TEE,TB1-03,terminal,지하 1층,-1,4.927,-40.294,-3.7,source
+TEF,TB1-04,terminal,지하 1층,-1,7.177,-74.794,-3.7,source
+TF0,TB1-05,terminal,지하 1층,-1,35.677,-38.794,-3.7,source
+TF1,TB1-06,terminal,지하 1층,-1,-13.073,-31.294,-3.7,source
+TF2,TB1-07,terminal,지하 1층,-1,7.927,-21.544,-3.7,source
+TF3,TB1-08,terminal,지하 1층,-1,4.177,0.956,-3.7,source
+TF4,TB1-09,terminal,지하 1층,-1,11.677,-57.544,-3.7,source
+TF5,TB1-10,terminal,지하 1층,-1,24.427,-78.544,-3.7,source
+TF6,TB1-11,terminal,지하 1층,-1,-22.073,-46.294,-3.7,source
+TF7,TB1-12,terminal,지하 1층,-1,19.927,-33.544,-3.7,source
+TF8,TB1-13,terminal,지하 1층,-1,-4.073,-53.044,-3.7,source
+TF9,TB1-14,terminal,지하 1층,-1,22.177,-47.794,-3.7,source
+TFA,TB1-15,terminal,지하 1층,-1,-6.323,-71.794,-3.7,source
+TFB,TB1-16,terminal,지하 1층,-1,9.427,-88.294,-3.7,source
+TFC,TB1-17,terminal,지하 1층,-1,-12.323,0.956,-3.7,source
+TFD,TB1-18,terminal,지하 1층,-1,-19.073,-19.294,-3.7,source
+P2E,엣지 라우터 · 릴레이 겸용-P2E,edge_router,지하 3층,-3,-9.747,-14.047,-9.69,relay|gateway
+P2F,엣지 라우터 · 릴레이 겸용-P2F,edge_router,지하 3층,-3,11.367,-17.87,-9.69,relay|gateway
+P3A,엣지 라우터 · 릴레이 겸용-P3A,edge_router,지하 3층,-3,25.636,-15.376,-9.69,relay|gateway
+P3B,엣지 라우터 · 릴레이 겸용-P3B,edge_router,지하 2층,-2,11.407,-17.671,-6.4,relay|gateway
+P3C,엣지 라우터 · 릴레이 겸용-P3C,edge_router,지하 1층,-1,11.338,-17.719,-3.1,relay|gateway
+P31,엣지 라우터-P31,edge_router,지하 1층,-1,-32.312,-28.153,-3.1,relay|gateway
+P35,엣지 라우터-P35,edge_router,지하 1층,-1,32.976,-41.809,-3.1,relay|gateway
+P39,엣지 라우터-P39,edge_router,지하 1층,-1,3.982,-52.703,-3.1,relay|gateway
+P3D,엣지 라우터-P3D,edge_router,지하 1층,-1,-18.658,-57.976,-3.1,relay|gateway
+P3E,엣지 라우터-P3E,edge_router,지하 2층,-2,-16.03,-58.606,-6.4,relay|gateway
+P3F,엣지 라우터-P3F,edge_router,지하 2층,-2,-31.747,-26.329,-6.4,relay|gateway
+P40,엣지 라우터-P40,edge_router,지하 2층,-2,33.369,-39.54,-6.4,relay|gateway
+P41,엣지 라우터-P41,edge_router,지하 2층,-2,1.642,-53.496,-6.4,relay|gateway
+P42,엣지 라우터-P42,edge_router,지하 3층,-3,-31.259,-25.985,-9.69,relay|gateway
+P43,엣지 라우터-P43,edge_router,지하 3층,-3,35.72,-37.576,-9.69,relay|gateway
+P44,엣지 라우터-P44,edge_router,지하 3층,-3,6.156,-54.027,-9.69,relay|gateway
+P45,엣지 라우터-P45,edge_router,지하 3층,-3,-18.083,-55.808,-9.69,relay|gateway

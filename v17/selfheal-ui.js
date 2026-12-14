@@ -1,5 +1,6 @@
 // LoRa 재난통신 디지털 트윈 V17 — 자가회복 시험 화면
 import * as core from './selfheal-core.js';
+import { usesNs3, ns3Arguments, NS3_ENGINE_TEXT } from './selfheal-ns3.js';
 
 const OBSTACLE_URL = './assets/simulation/101-link-obstacles-thickness-v16.csv';
 const $ = id => document.getElementById(id);
@@ -15,7 +16,7 @@ const state = {
   basisLayout: null,          // 장애물 행렬의 기준 배치(서버의 layout_101.json)
   layout: null, layoutText: '', layoutName: 'layout_101.json', layoutHash: '',
   config: null, configText: '', configName: 'selfheal_config.json', configHash: '',
-  obstacles: null, obstacleHash: '',
+  obstacles: null, obstacleHash: '', obstacleBytes: null,
   model: null, running: false, result: null
 };
 
@@ -62,6 +63,10 @@ function renderInputs() {
   const t = core.deriveTiming(c);
   const ms = value => `${(value * 1000).toFixed(1)} ms`;
   const groups = [
+    ['시험 방식', [
+      ['시뮬레이션', usesNs3(c) ? 'ns-3.48 + LoRaWAN (WebAssembly, 이 PC에서 실행)' : '브라우저 내 이산사건 시뮬레이션(ns-3 아님)'],
+      ['통신 모드', c.traffic.mode ? `${c.traffic.mode} · 데이터 ${c.lora.payload_bytes}바이트` : `데이터 ${c.lora.payload_bytes}바이트`]
+    ]],
     ['LoRa 설정', [
       ['주파수', `${c.lora.frequency_mhz} MHz`], ['확산계수 · 대역폭', `SF${c.lora.spreading_factor} · ${c.lora.bandwidth_khz} kHz`],
       ['부호율 · 프리앰블', `${c.lora.coding_rate} · ${c.lora.preamble_symbols} 심볼`], ['송신 출력', `${c.lora.tx_power_dbm} dBm`],
@@ -79,7 +84,8 @@ function renderInputs() {
       ['같은 이웃 재전송', `${c.recovery.same_hop_retries}회`], ['hop당 우회 한도', `${c.recovery.max_failover_per_hop}회`],
       ['경로 오류 통지', c.recovery.route_error_notify ? '사용' : '미사용'], ['우회 엣지 선택', c.recovery.failover_selection === 'link-margin' ? `신호 세기 우선(여유 ${c.recovery.failover_min_margin_sigma ?? 2}σ)` : 'V16 거리 우선'],
       ['시험 대상 쌍', c.test.require_bypass_path ? '우회 가능한 쌍만' : '제한 없음'],
-      ['약한 링크 무응답 처리', c.recovery.distinguish_weak_links ? '링크 불량으로 구분' : '노드 장애로 간주']
+      ['약한 링크 무응답 처리', c.recovery.distinguish_weak_links ? '링크 불량으로 구분' : '노드 장애로 간주'],
+      ['수신 감도 미만 링크', c.recovery.skip_hopeless_links ? '우회에 쓰지 않음' : '다른 경로가 없으면 사용']
     ]]
   ];
   el.shConfigList.innerHTML = groups.map(([title, rows]) =>
@@ -92,6 +98,7 @@ function rebuildModel() {
   if (!state.layout || !state.config || !state.obstacles) return;
   try {
     state.model = core.buildModel(state.layout, state.config, state.obstacles, state.basisLayout);
+    if (usesNs3(state.config)) ns3Arguments(state.config, { startSeed: 0, repeats: 1 });   // ns-3로 표현할 수 없는 설정이면 여기서 막는다
     showError('');
   } catch (error) {
     showError(error.message);
@@ -185,9 +192,7 @@ async function run() {
   const model = state.model;
   const done = [];
   try {
-    const { trials, summary } = await core.runCampaign(model, {
-      repeats, startSeed,
-      onProgress: async (trial, k, total) => {
+    const onProgress = async (trial, k, total) => {
         appendRow(trial);
         el.shProgressBar.style.width = `${(100 * k / total).toFixed(1)}%`;
         el.shProgressText.textContent = `${k} / ${total} 회차 · 시드 ${trial.seed} · ${trial.success ? `회복 ${trial.recovery_s.toFixed(3)} s` : '실패'}`;
@@ -196,11 +201,20 @@ async function run() {
         showTrialIn3d(trial);
         el.shRows.lastElementChild?.scrollIntoView({ block: 'nearest' });
         await new Promise(resolve => (pause ? setTimeout(resolve, pause) : (k % 20 === 0 ? setTimeout(resolve, 0) : resolve())));
-      }
-    });
+    };
+    let trials, summary;
+    if (usesNs3(model.config)) {
+      // ns-3가 전 회차를 계산한 뒤 결과를 회차 순서대로 화면에 올린다.
+      trials = await runNs3InWorker(model.config, repeats, startSeed);
+      for (let k = 0; k < trials.length; k += 1) await onProgress(trials[k], k + 1, trials.length);
+      summary = core.summarize(trials, model.config);
+    } else {
+      ({ trials, summary } = await core.runCampaign(model, { repeats, startSeed, onProgress }));
+    }
     const meta = {
       layoutName: state.layoutName, layoutHash: state.layoutHash, configName: state.configName, configHash: state.configHash,
-      obstacleHash: state.obstacleHash, counts: core.countRoles(state.layout), startSeed, pairCondition: core.pairConditionText(state.config)
+      obstacleHash: state.obstacleHash, counts: core.countRoles(state.layout), startSeed, pairCondition: core.pairConditionText(state.config),
+      engine: usesNs3(state.config) ? NS3_ENGINE_TEXT : '', mode: state.config.traffic.mode ? `${state.config.traffic.mode}(데이터 ${state.config.lora.payload_bytes}바이트)` : ''
     };
     const body = core.buildCsvBody({ trials, summary, meta });
     const bodyHash = await core.sha256Hex(body);
@@ -226,6 +240,23 @@ async function run() {
   }
 }
 
+function runNs3InWorker(config, repeats, startSeed) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('./selfheal-ns3-worker.js', import.meta.url), { type: 'module' });
+    const finish = (fn, value) => { worker.terminate(); fn(value); };
+    worker.onmessage = ({ data }) => {
+      if (data.type === 'progress') {
+        el.shProgressText.textContent = `ns-3 계산 중 · ${data.done} / ${data.total} 회차`;
+        el.shProgressBar.style.width = `${(100 * data.done / data.total).toFixed(1)}%`;
+      } else if (data.type === 'done') finish(resolve, data.trials);
+      else finish(reject, new Error(data.message));
+    };
+    worker.onerror = event => finish(reject, new Error(event.message || 'ns-3 워커를 시작하지 못했습니다.'));
+    el.shProgressText.textContent = 'ns-3 시뮬레이터 불러오는 중';
+    worker.postMessage({ layout: state.layout, config, obstacleBytes: state.obstacleBytes, startSeed, repeats });
+  });
+}
+
 async function fetchText(url) {
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`${url} 을(를) 불러오지 못했습니다 (${response.status}).`);
@@ -241,6 +272,7 @@ async function init() {
     state.basisLayout = JSON.parse(layoutText);
     state.obstacles = core.parseObstacleCsv(obstacleText);
     state.obstacleHash = await core.sha256Hex(obstacleText);
+    state.obstacleBytes = new TextEncoder().encode(obstacleText);
     await applyLayout(layoutText, 'layout_101.json');
     await applyConfig(configText, 'selfheal_config.json');
     renderInputs(); rebuildModel();

@@ -98,3 +98,33 @@ aws cloudfront create-invalidation --distribution-id E7CCI0TD1U9CJ --paths '/v17
 - 노드 좌표가 BIM 장애물 행렬의 기준 좌표와 다른 배치는 시험을 막는다(벽·바닥 통과두께를 브라우저에서 다시 계산하지 않는다).
 - CSV의 실행 시각은 매번 달라지므로 맨 끝 줄에 따로 둔다. 그 위 본문과 "결과 본문 SHA-256"은 같은 입력·시드면 항상 같다.
 - 재현성은 Chrome과 Node(둘 다 V8)에서 확인했다.
+
+## 자가회복 시험의 계산 방식 (V17.1)
+
+- 화면의 "자가회복 시험"은 ns-3.48 + LoRaWAN 모듈을 WebAssembly로 빌드한 시뮬레이터(`v17/ns3/`)를 브라우저 워커에서 실행한다. 연결부는 `v17/selfheal-ns3.js`, `v17/selfheal-ns3-worker.js`.
+- 통신 조건은 비상통신 모드(데이터 32바이트 + 헤더 16바이트, 전송 시간 353.28 ms, 송신 주기 2.0초)다. V16 통신성능 화면의 수치는 60바이트 기준 그대로다.
+- `selfheal_config.json` 에서 `simulation` 항목을 빼면 이전의 브라우저 내 JS 시뮬레이션으로 계산한다.
+- 시드 0~20000, -50000~-45000, 1000000~1005000 구간 30,000회: 평균 2.469초, 미회복 13회, 30회 묶음 1,000개 중 합격 987개.
+
+## ns-3 wasm 빌드와 자가회복 모드
+
+ns-3.48 + LoRaWAN 모듈을 Emscripten으로 빌드해 브라우저와 Node에서 실행한다. 빌드 대상은 둘이다.
+
+- `gopher-building-sim-bim-v2` : V16 시뮬레이터 원본(수정 없음). 기존 리눅스 ns-3 결과와 값이 같다.
+- `gopher-building-sim-v17` : 위 원본에 자가회복 시험 모드(`--mode=selfheal`)를 더한 것. 소스는 `ns3-wasm/src/gopher-building-sim-v17.cc`. V16 모드 결과는 원본과 같다.
+
+```bash
+sh ns3-wasm/build.sh
+```
+
+- V17 산출물은 `v17/ns3/` 로(화면과 Node 도구가 사용, git에 포함), V16 원본 빌드는 `ns3-wasm/dist/` 로 복사된다.
+- ns-3 소스(`ns3-wasm/ns-3-dev`)는 git에 넣지 않는다. `configure.sh` 가 `../gopher-web-v16-standalone/ns3-v16` 에서 복사한다(`NS3_V16_PROJECT` 로 위치 지정).
+- Node 실행: `node ns3-wasm/run-node.mjs <placement.csv> <obstacles.csv> <out.json> --mode=selfheal --startSeed=1 --repeats=30`
+- 정적 라이브러리는 `--whole-archive` 로 링크해야 한다. 빼면 TypeId 등록이 빠져 시작하자마자 죽는다.
+
+### ns-3 자가회복 모드가 JS 시험(v17/selfheal-core.js)과 다른 점
+
+- 데이터, ACK, 경로 오류 통지 프레임이 모두 ns-3 LoRa PHY와 채널을 거친다. 채널은 한 번에 한 프레임만 쓴다(V16의 CAD 규칙 그대로). JS는 프레임이 겹쳐도 서로 기다리지 않는다.
+- ns-3 게이트웨이 PHY의 SF9 수신 감도는 -135 dBm이다. 설정값 -129 dBm보다 약한 수신은 시뮬레이터에서 따로 버린다.
+- 쌍·장애 시각·장애 노드는 JS와 같은 시드 난수로 고르고(같은 시드의 첫 추첨은 JS와 같은 쌍), 수신마다의 음영 손실은 ns-3 난수(run = 시드 x 1000 + 추첨 번호)에서 나온다.
+- 데이터 60바이트·주기 2.0초로 재면(시드 1~18000) 평균 3.25초, 미회복 2.6%다. 3-hop 한 건이 ACK를 포함해 약 2.35초 걸려 주기보다 길기 때문이다. 그래서 시험 조건을 32바이트 비상통신 모드로 정했다.

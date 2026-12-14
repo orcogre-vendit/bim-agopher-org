@@ -3,7 +3,7 @@
 // 같은 layout / config / 장애물 행렬 / 시드면 항상 같은 결과를 낸다.
 
 export const PRODUCT_NAME = 'LoRa 재난통신 디지털 트윈 V17';
-export const CORE_VERSION = '17.0.0';
+export const CORE_VERSION = '17.1.0';
 export const LAYOUT_SCHEMA = 'gopher-v17-layout';
 export const CONFIG_SCHEMA = 'gopher-v17-selfheal-config';
 
@@ -716,7 +716,8 @@ export function buildCsvBody({ trials, summary, meta }) {
   kv('제품', PRODUCT_NAME);
   kv('시험 모듈 버전', CORE_VERSION);
   kv('시험 항목', '네트워크 자가회복 시간');
-  kv('계산 방식', '브라우저 내 이산사건 시뮬레이션(ns-3 아님)');
+  kv('계산 방식', meta.engine || '브라우저 내 이산사건 시뮬레이션(ns-3 아님)');
+  if (meta.mode) kv('통신 모드', meta.mode);
   kv('layout 파일', meta.layoutName);
   kv('layout SHA-256', meta.layoutHash);
   kv('config 파일', meta.configName);

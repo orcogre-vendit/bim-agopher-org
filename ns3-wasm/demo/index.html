@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>ns-3 wasm 실행 확인</title>
+<style>body{font:14px/1.6 system-ui;margin:32px;max-width:760px}button{font:inherit;padding:6px 14px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap}</style>
+<h1>ns-3.48 + LoRaWAN (wasm) 실행 확인</h1>
+<p>V16 시뮬레이터를 수정 없이 wasm으로 빌드한 것을 브라우저에서 실행한다. 송신 단말 T05 → 나머지 307개 노드, 쌍당 20패킷.</p>
+<button id="run">실행</button>
+<pre id="out">대기 중</pre>
+<script type="module">
+const out = document.getElementById('out');
+const ARGS = '--payloadBytes=60 --ttl=3 --terminalRelays=0 --directMaxDistanceM=15.0 --directMinMeanRssiDbm=-80.0 --directMaxFloorGap=0 --directMaxWalls=1 --directMaxSlabs=0 --twoHopMaxSourceToDestEdgeM=45.0 --twoHopMinSourceToDestEdgeRssiDbm=-95.0 --farDistanceM=45.0 --farFloorGap=2 --sf=9 --txPowerDbm=14.0 --pathLossExponent=2.35 --wallLossDb=0.0 --slabLossDb=0.0 --shadowSigmaDb=8.0 --receiverSensitivityDbm=-129.0 --mode=planned_reachability --packets=20 --source=T05 --sink=T05 --run=60005'.split(' ');
+const hex = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join('');
+async function run() {
+  out.textContent = '입력 내려받는 중…';
+  const [placement, obstacles] = await Promise.all(['./placement.csv', '../../v17/assets/simulation/101-link-obstacles-thickness-v16.csv'].map(u => fetch(u).then(r => r.arrayBuffer())));
+  out.textContent = 'ns-3 실행 중…';
+  const worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
+  const reply = await new Promise(resolve => { worker.onmessage = e => resolve(e.data); worker.postMessage({ placement, obstacles, args: ARGS }, [placement, obstacles]); });
+  worker.terminate();
+  if (reply.code !== 0) { out.textContent = `실패 (${reply.code}) ${reply.error || ''}\n${reply.log.join('\n')}`; window.ns3Demo = reply; return; }
+  const result = JSON.parse(reply.text);
+  const mapHash = await hex(JSON.stringify(result.reachability_map));
+  window.ns3Demo = { ms: reply.ms, mapHash, phy: result.metrics.phy_transmissions, destinations: result.reachability_map.length, airtime: result.radio.airtime_s };
+  out.textContent = `종료 코드 0, ${(reply.ms / 1000).toFixed(1)}초\nPHY 전송 ${result.metrics.phy_transmissions}회, 목적지 ${result.reachability_map.length}개\n전송 시간 ${result.radio.airtime_s}초\n도달 결과 SHA-256 ${mapHash}`;
+}
+document.getElementById('run').onclick = run;
+</script>
+</html>
