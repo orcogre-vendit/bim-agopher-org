@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091426">
+  <title>LoRa 재난통신 디지털 트윈 V17</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <strong>GOPHER</strong>
+          <span>LoRa 재난통신 디지털 트윈 V17</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="status-dot"></span>
+        <span id="modelStatus">BIM 전파 사전계산 · ns-3 V16 결과 불러오는 중</span>
+        <span class="separator"></span>
+        <span>101동</span>
+        <button id="openResults" class="top-action" type="button">성능 대시보드</button>
+        <button id="openSelfheal" class="top-action selfheal-action" type="button">자가회복 시험</button>
+      </div>
+    </header>
+
+    <aside class="left-panel panel">
+      <section class="panel-section intro-section">
+        <span class="eyebrow">LoRa 재난통신 디지털 트윈 V17</span>
+        <h1>LoRa 재난통신<br>디지털 트윈</h1>
+        <p>BIM의 콘크리트 벽·바닥 감쇠를 반영해 LoRa 패킷이 다른 노드까지 어떻게 전달되는지 확인합니다. 가까운 노드는 직접 연결하고, 먼 노드는 엣지 라우터 1~2개를 거치는 최대 3-hop 메쉬 경로로 표시합니다.</p>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading">
+          <span>화면 설정</span>
+          <small id="floorBadge">전체 건물</small>
+        </div>
+        <label>공간 구역</label>
+        <div class="segmented two zone-segmented" role="group" aria-label="공간 구역 필터">
+          <button id="zoneMain" type="button" aria-pressed="false">본 건물</button>
+          <button id="zoneParking" type="button" aria-pressed="false">지하주차장</button>
+        </div>
+        <p class="zone-note"><span id="zoneStatus">전체 통합망</span> · 두 버튼을 모두 해제하면 전체 건물이 표시됩니다.</p>
+        <label for="floorSelect">표시 층</label>
+        <select id="floorSelect">
+          <option value="all">전체 건물</option>
+        </select>
+        <label for="renderMode">BIM 렌더링</label>
+        <select id="renderMode">
+          <option value="solid">실체 + 강한 윤곽</option>
+          <option value="xray">반투명 + 낮은 윤곽</option>
+        </select>
+        <button id="fitView" class="secondary full" type="button">화면 맞춤</button>
+      </section>
+
+      <section class="panel-section placement-editor-section">
+        <div class="section-heading">
+          <span>노드 배치 편집</span>
+          <small id="editStateBadge">보기</small>
+        </div>
+        <div class="placement-counts" aria-label="배치 노드 개수">
+          <div><i class="node-dot terminal"></i><strong id="terminalCount">—</strong><span>단말</span></div>
+          <div><i class="node-dot relay"></i><strong id="relayCount">—</strong><span>중계가능</span></div>
+          <div><i class="node-dot edge"></i><strong id="edgeCount">—</strong><span>엣지</span></div>
+        </div>
+        <label>추가할 노드</label>
+        <div class="role-buttons" role="group" aria-label="추가할 노드 역할">
+          <button type="button" data-edit-role="terminal" aria-pressed="true"><i class="node-dot terminal"></i>단말</button>
+          <button type="button" data-edit-role="relay" aria-pressed="false"><i class="node-dot relay"></i>릴레이</button>
+          <button type="button" data-edit-role="edge_router" aria-pressed="false"><i class="node-dot edge"></i>엣지</button>
+        </div>
+        <button id="addMode" class="secondary full" type="button" aria-pressed="false">노드 추가 모드</button>
+        <p id="placementValidation" class="placement-validation">배치 검사를 불러오는 중입니다.</p>
+        <div class="placement-actions">
+          <button id="downloadJson" class="primary" type="button">JSON 저장</button>
+          <button id="downloadCsv" type="button">CSV 저장</button>
+          <label class="file-button">JSON 불러오기<input id="importJson" type="file" accept="application/json,.json"></label>
+          <button id="resetPlacement" type="button">초기배치 복원</button>
+        </div>
+        <p class="placement-note">배치 JSON은 ns-3 재실행 입력용입니다. 새로 추가·이동한 노드에는 재실행 전까지 기존 평균 PDR/PDR 결과가 연결되지 않습니다.</p>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading">
+          <span>시뮬레이션 보기</span>
+          <small>ns-3</small>
+        </div>
+        <div class="segmented four" role="group" aria-label="시뮬레이션 모드">
+          <button id="modeNetwork" class="active" type="button">노드</button>
+          <button id="modeHeatmap" type="button">RSSI 히트맵</button>
+          <button id="modeProbability" type="button">도달확률</button>
+          <button id="modeRoute" type="button">경로</button>
+        </div>
+        <div id="heatLegend" class="heat-legend" hidden>
+          <div class="heat-meta"><strong id="heatFloorLabel">—</strong><span id="heatSampleCount">—</span></div>
+          <label for="heatFieldBasis">전파 기준</label>
+          <select id="heatFieldBasis"></select>
+          <div class="heat-scale-title"><strong id="heatMetricTitle">RSSI · dBm</strong><span id="heatModelBadge">두께 기반 콘크리트</span></div>
+          <div class="gradient rf-gradient" id="heatGradient"></div>
+          <div class="legend-labels"><span id="heatLegendMin">매우 약함</span><span id="heatLegendMax">매우 강함</span></div>
+          <div id="heatLegendBands" class="heat-bands"></div>
+          <p class="heat-note" id="heatNote">각 단말–엣지 링크의 BIM 벽·슬래브 교차 수를 반영한 RF 계산값을 보간합니다.</p>
+          <div class="model-chip-row"><span>콘크리트 감쇠율 <b>약 30.99 dB/m @ 922.1 MHz</b></span><span>BIM ray 내부 통과두께 적용</span></div>
+          <div class="rf-loss-summary" aria-label="RF 감쇠 모델">
+            <div><span>거리 감쇠</span><strong id="heatPathLossValue">31.7 + 23.5·log10(d)</strong><small>dB</small></div>
+            <div><span>벽체 감쇠</span><strong id="heatWallLossValue">A(f) × t_wall</strong><small>dB</small></div>
+            <div><span>슬래브 감쇠</span><strong id="heatSlabLossValue">10 × Nslab</strong><small>dB</small></div>
+            <div><span>수신 감도</span><strong id="heatSensitivityValue">−129</strong><small>dBm</small></div>
+          </div>
+          <p class="heat-equation" id="heatEquation">RSSI = 14 − [31.7 + 23.5·log10(d) + A(f)·(t_wall+t_slab)]</p>
+        </div>
+      </section>
+
+      <section id="playbackPanel" class="panel-section" hidden>
+        <div class="section-heading">
+          <span>전체 노드 통신 분석</span>
+          <small id="packetLabel">TTL 3</small>
+        </div>
+        <label for="routeDataset">출발 노드 · 3D에서 노드를 클릭하면 선택됩니다</label>
+        <select id="routeDataset"></select>
+        <label>경로 표시 방식</label>
+        <div class="segmented two" role="group" aria-label="경로 표시 방식">
+          <button id="routeViewAll" class="active" type="button">모든 노드 통신 보기</button>
+          <button id="routeViewSingle" type="button">목적지별 경로 연속재생</button>
+        </div>
+        <div class="rerun-banner mesh-policy"><strong>메쉬 경로 선택 원칙 · TTL = 3</strong><span>① 가까운 양호 링크(30 m 이하, 평균 RSSI ≥ −85 dBm, 층 차이 1 이하)만 직접 전달합니다. ② 그 외 원거리 단말 목적지 통신은 출발 장치가 단말이든 엣지 라우터든 다른 엣지 라우터를 반드시 거칩니다. ③ 단말은 중계하지 않으며 최대 경로는 단말→엣지→엣지→단말(3 hop)입니다. 도달률·PDR·경로는 선택한 구역의 V16 ns-3 결과입니다.</span></div>
+        <div id="reachabilityLegend" class="reachability-legend">
+          <span><i class="reach-dot source"></i>출발 노드</span>
+          <span><i class="reach-dot full"></i>PDR 95% 이상</span>
+          <span><i class="reach-dot partial"></i>PDR 50~95%</span>
+          <span><i class="reach-dot weak"></i>PDR 50% 미만</span>
+          <span><i class="reach-dot none"></i>미도달</span>
+        </div>
+        <div id="routeStats" class="route-stats">경로 탭에서 3D 노드를 클릭하세요.</div>
+        <div id="reachabilityKpis" class="reachability-kpis">
+          <div><span>도달 노드</span><strong id="reachCount">—</strong></div>
+          <div><span>1-hop 경로</span><strong id="reachHop1">—</strong></div>
+          <div><span>2-hop 경로</span><strong id="reachHop2">—</strong></div>
+          <div><span>3-hop 경로</span><strong id="reachHop3">—</strong></div>
+          <div><span>미도달</span><strong id="reachNone">—</strong></div>
+          <div><span>평균 전달성공률</span><strong id="reachMeanPdr">—</strong></div>
+        </div>
+        <div id="singleRouteControls" hidden>
+          <label for="reachTargetSelect">목적지</label>
+          <select id="reachTargetSelect"></select>
+          <div id="autoplayStatus" class="autoplay-status">출발 노드를 선택하면 가까운 목적지부터 원거리 2~3 hop 목적지까지 대표 메쉬 경로가 자동으로 이어서 재생됩니다.</div>
+          <div class="play-row">
+            <button id="playButton" class="primary" type="button">재생</button>
+            <select id="speedSelect" aria-label="재생 속도">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+              <option value="16">16×</option>
+            </select>
+          </div>
+          <label for="progressSlider">재생 위치 <span id="timeLabel">0.00 / 0.00 s</span></label>
+          <input id="progressSlider" type="range" min="0" max="1000" value="0" step="1">
+        </div>
+      </section>
+
+      <section class="panel-section footer-note">
+        <strong>모델 해석 안내</strong>
+        <p>V17은 V16 ns-3 실험 결과 화면에 브라우저 내 자가회복 시험 메뉴를 더한 버전입니다. 아래 통신성능 수치는 V16 ns-3 결과입니다. V16은 전체 통합망과 본 건물·지하주차장 독립 서브네트워크를 동일 조건으로 비교합니다. 전체 모드에서는 308개 모든 통신 노드를 사용합니다. 단말은 출발·목적지만 담당하고 엣지 라우터만 중계합니다. 가까운 강한 링크는 직접 통신할 수 있지만, 먼 통신은 엣지 라우터 1~2개를 거쳐 TTL=3 안에서 전달됩니다. 경로 탭에서 노드를 클릭하면 다른 307개 노드까지의 선택 구역의 실제 V16 대표 경로와 PDR을 확인할 수 있습니다.</p>
+      </section>
+    </aside>
+
+    <main class="viewer-area">
+      <div id="viewport" aria-label="3D BIM 네트워크 뷰어"></div>
+      <div id="loading" class="loading-card">
+        <span class="loader"></span>
+        <strong>BIM + ns-3 데이터 로딩 중</strong>
+        <small>101동 · 308개 통신 노드 · BIM 콘크리트 전파 사전계산</small>
+      </div>
+      <div class="viewer-toolbar">
+        <span id="viewerModeLabel">통신 노드</span>
+        <span class="toolbar-divider"></span>
+        <span>빈 공간 드래그: 회전 · 휠: 확대/축소 · 노드 클릭: 통신성능 확인 · 위치 이동은 노드 추가 모드에서만 가능</span>
+      </div>
+      <div id="routeToast" class="route-toast" hidden></div>
+
+      <section id="resultsDrawer" class="results-drawer" hidden>
+        <div class="results-head">
+          <div>
+            <span class="eyebrow">NS-3 실험 결과</span>
+            <strong>LoRa 통신성능 대시보드</strong>
+          </div>
+          <button id="closeResults" type="button">닫기</button>
+        </div>
+        <div class="results-tabs">
+          <button class="results-tab active" data-result-tab="summary" type="button">핵심 성능</button>
+          <button class="results-tab" data-result-tab="coverage" type="button">공간 커버리지</button>
+          <button class="results-tab" data-result-tab="routes" type="button">전체 패킷</button>
+          <button class="results-tab" data-result-tab="recovery" type="button">메쉬 라우팅 조건</button>
+        </div>
+
+        <div class="results-body">
+          <div class="results-pane active" data-result-pane="summary">
+            <div id="summaryKpis" class="dashboard-kpis"></div>
+            <article class="dashboard-card zone-comparison-card">
+              <div class="card-title"><strong>구역별 통신성능 비교</strong><span>동일 RF·TTL=3 조건의 독립 ns-3 실험</span></div>
+              <div class="table-wrap"><table><thead><tr><th>시나리오</th><th>노드</th><th>노드쌍</th><th>평균 PDR</th><th>평균 도달률</th><th>성공쌍 평균 지연</th></tr></thead><tbody id="zoneComparisonRows"><tr><td colspan="6">RUN-V16.bat 실행 후 표시됩니다.</td></tr></tbody></table></div>
+              <p class="warning-note">구역 분리는 PDR을 인위적으로 높이는 필터가 아니라, 전체 통합망에서 성능저하가 본 건물·지하주차장·구역간 연결 중 어디에서 발생하는지 분리 진단하기 위한 비교 실험입니다.</p>
+            </article>
+            <div class="dashboard-grid two-col">
+              <article class="dashboard-card">
+                <div class="card-title"><strong>현재 시나리오 평균 PDR</strong><span>전체 방향성 노드쌍 패킷 집계</span></div>
+                <div class="pdr-gauge"><i id="pdrGaugeBar"></i></div>
+                <div class="gauge-labels"><span>0%</span><strong id="pdrGaugeValue">—</strong><span>100%</span></div>
+                <p id="pdrDefinition"></p>
+              </article>
+              <article class="dashboard-card">
+                <div class="card-title"><strong>검증 기준</strong><span>임시 판정 기준</span></div>
+                <div id="provisionalGates" class="gate-list"></div>
+                <p id="modelWarning" class="warning-note"></p>
+              </article>
+            </div>
+            <article class="dashboard-card rf-model-card">
+              <div class="card-title"><strong>BIM 전파손실 모델</strong><span>콘크리트 장애물 반영</span></div>
+              <div id="rfModelSummary" class="metric-detail-grid"></div>
+              <p class="warning-note">V16은 ITU-R P.2040-4 콘크리트 물성식과 BIM ray 내부 실제 통과길이를 사용합니다. 922.1 MHz 적용은 1 GHz 콘크리트 회귀식의 소폭 외삽이므로 실제 101동 RSSI 측정으로 교정하기 전까지 인증된 예측값으로 해석하지 않습니다.</p>
+            </article>
+            <article class="dashboard-card">
+              <div class="card-title"><strong>V16 ns-3 집계 상세</strong><span>지표 정의 보정</span></div>
+              <div id="baselineMetricTable" class="metric-detail-grid"></div>
+            </article>
+          </div>
+
+          <div class="results-pane" data-result-pane="coverage">
+            <div id="coverageSummary" class="dashboard-kpis"></div>
+            <div class="dashboard-grid two-col">
+              <article class="dashboard-card">
+                <div class="card-title"><strong>층별 BIM 전파 사전계산</strong><span>콘크리트 실제 통과두께 기반</span></div>
+                <div class="table-wrap"><table><thead><tr><th>층</th><th>단말</th><th>엣지</th><th>평균 RSSI</th><th>최저 RSSI</th><th>벽</th><th>바닥</th><th>도달확률</th></tr></thead><tbody id="floorCoverageRows"></tbody></table></div>
+              </article>
+              <article class="dashboard-card">
+                <div class="card-title"><strong>엣지라우터 통신 분담</strong><span>최강 링크 기준</span></div>
+                <div class="table-wrap"><table><thead><tr><th>엣지</th><th>층</th><th>최강링크 단말</th><th>평균 RSSI</th><th>최저 RSSI</th></tr></thead><tbody id="gatewayRows"></tbody></table></div>
+              </article>
+            </div>
+            <article class="dashboard-card emphasis-card">
+              <div class="card-title"><strong>공간 PDR 해석 상태</strong><span>중요</span></div>
+              <p id="spatialPdrNote"></p>
+            </article>
+          </div>
+
+          <div class="results-pane" data-result-pane="routes">
+            <div class="route-table-toolbar">
+              <div><strong id="routeTableCount">—</strong><span>개 기록 경로</span></div>
+              <input id="routeSearch" type="search" placeholder="주소·경로·실험조건 검색">
+              <select id="routeTableDataset"><option value="all">모든 ns-3 결과</option></select>
+            </div>
+            <div class="dashboard-grid routes-grid">
+              <article class="dashboard-card route-table-card">
+                <div class="table-wrap route-table-wrap"><table><thead><tr><th>#</th><th>실험</th><th>빈도</th><th>출발</th><th>도착</th><th>Hop</th><th>평균 지연</th><th>대표 경로</th></tr></thead><tbody id="packetRouteRows"></tbody></table></div>
+                <div class="pagination"><button id="routePrev" type="button">이전</button><span id="routePage">—</span><button id="routeNext" type="button">다음</button></div>
+              </article>
+              <article class="dashboard-card path-card">
+                <div class="card-title"><strong>사용 경로 빈도</strong><span>기록된 전체 경로</span></div>
+                <div id="pathFrequency"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="results-pane" data-result-pane="recovery">
+            <div id="recoverySummary" class="dashboard-kpis"></div>
+            <article class="dashboard-card">
+              <div class="card-title"><strong>V16 목적지 지향 메쉬 라우팅 정책</strong><span>TTL=3 · Edge Router 중계</span></div>
+              <div id="recoveryBars" class="routing-policy-grid"></div>
+            </article>
+            <article class="dashboard-card">
+              <div class="card-title"><strong>실험 및 전파모델 설정</strong><span>V16 고정 조건</span></div>
+              <div class="table-wrap settings-table-wrap"><table class="settings-table"><thead><tr><th>실험 조건</th><th>설정값</th></tr></thead><tbody id="recoveryRows"></tbody></table></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="selfhealDrawer" class="results-drawer selfheal-drawer" hidden>
+        <div class="results-head">
+          <div>
+            <span class="eyebrow">LoRa 재난통신 디지털 트윈 V17</span>
+            <strong>자가회복 시험 · 네트워크 자가회복 시간</strong>
+          </div>
+          <button id="closeSelfheal" type="button">닫기</button>
+        </div>
+        <div class="results-body">
+          <article class="dashboard-card">
+            <div class="card-title"><strong>① 입력 파일</strong><span>layout_101.json · selfheal_config.json</span></div>
+            <div class="sh-inputs">
+              <div class="sh-input-block">
+                <div class="sh-file-row">
+                  <b>노드 배치</b><span id="shLayoutName" class="sh-file-name">—</span>
+                  <label class="file-button">JSON 불러오기<input id="shLayoutFile" type="file" accept="application/json,.json"></label>
+                  <button id="shLayoutExport" type="button">JSON 내보내기</button>
+                </div>
+                <div class="sh-counts">
+                  <div><span>전체 노드</span><strong id="shCountTotal">—</strong></div>
+                  <div><span>단말</span><strong id="shCountTerminal">—</strong></div>
+                  <div><span>엣지</span><strong id="shCountEdge">—</strong></div>
+                </div>
+                <p class="sh-hash">SHA-256 <code id="shLayoutHash">—</code></p>
+                <p class="sh-hash">BIM 장애물 행렬 SHA-256 <code id="shObstacleHash">—</code> <span id="shObstacleCheck"></span></p>
+              </div>
+              <div class="sh-input-block">
+                <div class="sh-file-row">
+                  <b>시험 설정</b><span id="shConfigName" class="sh-file-name">—</span>
+                  <label class="file-button">JSON 불러오기<input id="shConfigFile" type="file" accept="application/json,.json"></label>
+                  <button id="shConfigExport" type="button">JSON 내보내기</button>
+                </div>
+                <dl id="shConfigList" class="sh-config-list"></dl>
+                <p class="sh-hash">SHA-256 <code id="shConfigHash">—</code></p>
+              </div>
+            </div>
+            <p id="shInputError" class="sh-error" hidden></p>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-title"><strong>② 시험 실행</strong><span>회차 k의 시드 = 시작 시드 N + k</span></div>
+            <div class="sh-run-row">
+              <label>반복 횟수<input id="shRepeats" type="number" min="1" max="1000" step="1" value="30"></label>
+              <label>시작 시드 N<input id="shSeed" type="number" step="1" value="1"></label>
+              <button id="shRun" class="primary" type="button">실행</button>
+              <div class="sh-progress-wrap">
+                <div class="sh-progress"><i id="shProgressBar"></i></div>
+                <span id="shProgressText">대기 중</span>
+              </div>
+            </div>
+            <p class="placement-note">정상 상태에서 주기적으로 패킷 전달 → 전달 경로 위 엣지 노드 1개를 끔 → 다른 경로를 거친 패킷이 목적지에 처음 수신될 때까지의 시뮬레이션 시간을 잽니다. 실행을 누르면 전 회차가 자동으로 진행됩니다.</p>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-title"><strong>③ 결과</strong><span id="shCriterion">판정 기준: 평균 ≤ 3.0 s 이고 전 회차 성공</span></div>
+            <div class="sh-summary">
+              <div id="shVerdict" class="sh-verdict idle">미실행</div>
+              <div><span>수행 횟수</span><strong id="shSumRuns">—</strong></div>
+              <div><span>성공 횟수</span><strong id="shSumSuccess">—</strong></div>
+              <div><span>평균</span><strong id="shSumMean">—</strong></div>
+              <div><span>최솟값</span><strong id="shSumMin">—</strong></div>
+              <div><span>최댓값</span><strong id="shSumMax">—</strong></div>
+              <button id="shCsv" class="primary" type="button" disabled>CSV 저장</button>
+            </div>
+            <p class="sh-hash">결과 본문 SHA-256(실행 시각 제외) <code id="shResultHash">—</code> · 실행 시각 <span id="shRunAt">—</span></p>
+            <div class="table-wrap sh-table-wrap"><table class="sh-table"><thead><tr><th>회차</th><th>시드</th><th>송신 단말</th><th>목적지</th><th>장애 노드</th><th>장애 전 경로</th><th>회복 후 경로</th><th>자가회복 시간(s)</th><th>성공 여부</th></tr></thead><tbody id="shRows"><tr><td colspan="9">실행 후 회차별 결과가 표시됩니다.</td></tr></tbody></table></div>
+            <p class="warning-note">이 시험은 브라우저 안에서 도는 이산사건 시뮬레이션입니다(ns-3 아님). V16 ns-3 실험과 같은 전파식·BIM 장애물 행렬·경로 규칙을 쓰며, 장애 인지와 우회는 selfheal_config.json의 recovery 규칙을 따릅니다. 행을 누르면 해당 회차의 경로와 장애 노드를 3D에서 볼 수 있습니다.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-panel panel">
+      <section class="panel-section metric-section">
+        <div class="section-heading"><span>전체 시스템 상태</span><small>V16 ns-3 · 구역분리 엣지라우터 메쉬</small></div>
+        <div class="metric-grid">
+          <article><span>전체 도달성</span><strong id="metricPdr">—</strong><small>노드 간 최소 1회 이상 도달</small></article>
+          <article><span>평균 PDR</span><strong id="metricLoss">—</strong><small>전체 노드쌍 평균 전달성공률</small></article>
+          <article><span>평균 전달 지연</span><strong id="metricDelivered">—</strong><small id="metricDeliveredSub">도달 성공쌍 평균</small></article>
+          <article><span>3-hop 계획 경로</span><strong id="metricLatency">—</strong><small>미도달 노드쌍 포함 경로 계획</small></article>
+          <article><span>평균 구조체 감쇠</span><strong id="metricRecovery">—</strong><small>BIM 벽·바닥 평균 감쇠</small></article>
+          <article><span>전체 통신 노드</span><strong id="metricTraces">—</strong><small>254 단말 + 54 엣지</small></article>
+        </div>
+        <button id="openResultsInline" class="primary full" type="button">전체 성능 보기</button>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-heading"><span>LoRa 무선 설정</span><small>LoRa 물리계층</small></div>
+        <dl class="spec-list">
+          <div><dt>주파수</dt><dd id="radioFreq">—</dd></div>
+          <div><dt>확산계수 (SF)</dt><dd id="radioSf">—</dd></div>
+          <div><dt>대역폭</dt><dd id="radioBw">—</dd></div>
+          <div><dt>송신 출력</dt><dd id="radioPower">—</dd></div>
+          <div><dt>TTL</dt><dd id="trafficTtl">—</dd></div>
+          <div><dt>전파손실 모델</dt><dd id="propagationType">—</dd></div>
+          <div><dt>벽체 손실</dt><dd id="wallLoss">A(f) × 벽 통과두께</dd></div>
+          <div><dt>바닥 손실</dt><dd id="slabLoss">A(f) × 바닥 통과두께</dd></div>
+          <div><dt>콘크리트 ε′</dt><dd id="concreteEpsilon">5.24</dd></div>
+          <div><dt>콘크리트 σ(f)</dt><dd id="concreteSigma">—</dd></div>
+          <div><dt>콘크리트 감쇠율 A(f)</dt><dd id="concreteAttenuation">—</dd></div>
+          <div><dt>음영 변동 σ</dt><dd id="shadowSigma">8 dB</dd></div>
+          <div><dt>수신 감도</dt><dd id="rxSensitivity">−129 dBm</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel-section node-detail-section">
+        <div class="section-heading"><span>선택 노드 통신 정보</span><small id="selectedRole">선택 없음</small></div>
+        <div id="nodeEmpty" class="empty-state">3D 화면의 노드를 선택하면 그 노드에서 다른 307개 노드로의 도달률, PDR, 전달 지연, 유효속도, 벽·바닥 통과와 감쇠를 표시합니다.</div>
+        <div id="nodeDetail" hidden>
+          <div class="node-title-row">
+            <div><strong id="selectedAddress">—</strong><span id="selectedLabel">—</span></div>
+            <i id="selectedSwatch"></i>
+          </div>
+          <dl class="spec-list compact">
+            <div><dt>층</dt><dd id="selectedFloor">—</dd></div>
+            <div><dt>좌표</dt><dd id="selectedPosition">—</dd></div>
+            <div><dt>전체 노드 도달률</dt><dd id="selectedGateway">—</dd></div>
+            <div><dt>평균 PDR</dt><dd id="selectedRssi">—</dd></div>
+            <div><dt>평균 전달 지연</dt><dd id="selectedMargin">—</dd></div>
+            <div><dt>평균 벽 통과</dt><dd id="selectedWalls">—</dd></div>
+            <div><dt>평균 벽체 통과두께</dt><dd id="selectedWallThickness">—</dd></div>
+            <div><dt>평균 바닥 통과</dt><dd id="selectedSlabs">—</dd></div>
+            <div><dt>평균 바닥 통과두께</dt><dd id="selectedSlabThickness">—</dd></div>
+            <div><dt>평균 장애물 감쇠</dt><dd id="selectedStructureLoss">—</dd></div>
+            <div><dt>평균 유효 전달속도</dt><dd id="selectedReach">—</dd></div>
+            <div><dt>평균 경로 hop</dt><dd id="selectedHopAvg">—</dd></div>
+            <div><dt>평균 최약 hop RSSI</dt><dd id="selectedWeakestRssi">—</dd></div>
+          </dl>
+          <div id="selectedLinkTable" class="selected-link-table"></div>
+          <div class="node-edit-box">
+            <p class="placement-note">안전 잠금: 노드 위치 이동은 왼쪽의 <strong>노드 추가 모드</strong>가 켜져 있을 때만 가능합니다.</p>
+            <label for="editNodeLabel">노드 이름</label>
+            <input id="editNodeLabel" type="text">
+            <div class="coordinate-grid">
+              <label>X (m)<input id="coordX" type="number" step="0.1"></label>
+              <label>Y (m)<input id="coordY" type="number" step="0.1"></label>
+              <label>Z (m)<input id="coordZ" type="number" step="0.1"></label>
+            </div>
+            <div class="node-edit-actions">
+              <button id="applyCoordinates" class="primary" type="button">좌표 적용</button>
+              <button id="deleteNode" class="danger" type="button">노드 삭제</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section scenario-section">
+        <div class="section-heading"><span>현재 분석 조건</span><small id="scenarioMode">기본 조건</small></div>
+        <div class="scenario-card">
+          <div><span>출발 노드 / 기준</span><strong id="scenarioSource">—</strong></div>
+          <div><span>목적지 / 범위</span><strong id="scenarioTarget">—</strong></div>
+          <p id="scenarioDescription">기준 시나리오를 불러오는 중입니다.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./selfheal-ui.js"></script>
+</body>
+</html>

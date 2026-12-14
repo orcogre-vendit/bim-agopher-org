@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "bim-local", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve-local.mjs", "8097"], "port": 8097 }
+  ]
+}

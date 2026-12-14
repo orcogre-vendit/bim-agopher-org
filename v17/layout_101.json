@@ -1,0 +1,3715 @@
+{
+  "schema": "gopher-v17-layout",
+  "product": "LoRa 재난통신 디지털 트윈 V17",
+  "building": "신곡동 이편한세상 101동",
+  "source": "V16 배치(assets/initial-placement.json)에서 내보냄",
+  "coordinate_system": "IFC world coordinates, metres, Z-up",
+  "obstacle_matrix": {
+    "file": "assets/simulation/101-link-obstacles-thickness-v16.csv",
+    "sha256": "a94fe58b03c69639adb7c5431415977f0126ceedb6ad1920e619b3f28f9535b5",
+    "note": "BIM ray-cast 벽·바닥 통과두께 행렬. 이 배치 좌표 기준으로 계산됨"
+  },
+  "counts": {
+    "total": 308,
+    "terminals": 254,
+    "edge_routers": 54
+  },
+  "nodes": [
+    {
+      "address": "T00",
+      "label": "T01-01",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 7.259,
+        "y": -23.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T01",
+      "label": "T01-02",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 4.259,
+        "y": 1.312,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T02",
+      "label": "T01-03",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -17.491,
+        "y": 1.312,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T03",
+      "label": "T01-04",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -18.991,
+        "y": -24.188,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T04",
+      "label": "T01-05",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 32.009,
+        "y": -30.938,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T05",
+      "label": "T01-06",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -5.491,
+        "y": -24.188,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T06",
+      "label": "T01-07",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 4.259,
+        "y": -11.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T07",
+      "label": "T01-08",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 17.759,
+        "y": -26.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T08",
+      "label": "T01-09",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -6.991,
+        "y": -0.938,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T09",
+      "label": "T01-10",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 14.009,
+        "y": -17.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0A",
+      "label": "T01-11",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 33.509,
+        "y": -22.688,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0B",
+      "label": "T01-12",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -15.241,
+        "y": -16.688,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0C",
+      "label": "T01-13",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -1.741,
+        "y": -16.688,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0D",
+      "label": "T01-14",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 25.259,
+        "y": -27.188,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0E",
+      "label": "T01-15",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -12.991,
+        "y": -6.188,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T0F",
+      "label": "T01-16",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -2.491,
+        "y": -7.688,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T10",
+      "label": "T01-17",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -12.241,
+        "y": -23.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T11",
+      "label": "T01-18",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 5.759,
+        "y": -17.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T12",
+      "label": "T01-19",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 20.009,
+        "y": -20.438,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T13",
+      "label": "T01-20",
+      "role": "terminal",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 1.259,
+        "y": -24.188,
+        "z": 2.1
+      }
+    },
+    {
+      "address": "T14",
+      "label": "T02-01",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -17.261,
+        "y": 0.972,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T15",
+      "label": "T02-02",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 1.489,
+        "y": 0.972,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T16",
+      "label": "T02-03",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -18.761,
+        "y": -24.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T17",
+      "label": "T02-04",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 32.239,
+        "y": -30.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T18",
+      "label": "T02-05",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 14.989,
+        "y": -26.028,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T19",
+      "label": "T02-06",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -8.261,
+        "y": -5.028,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1A",
+      "label": "T02-07",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -0.011,
+        "y": -24.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1B",
+      "label": "T02-08",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 0.739,
+        "y": -9.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1C",
+      "label": "T02-09",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 33.739,
+        "y": -20.778,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1D",
+      "label": "T02-10",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -9.011,
+        "y": -24.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1E",
+      "label": "T02-11",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 23.239,
+        "y": -28.278,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T1F",
+      "label": "T02-12",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -15.011,
+        "y": -17.028,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T20",
+      "label": "T02-13",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 16.489,
+        "y": -18.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T21",
+      "label": "T02-14",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 7.489,
+        "y": -23.778,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T22",
+      "label": "T02-15",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 0.739,
+        "y": -17.028,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T23",
+      "label": "T02-16",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -12.761,
+        "y": -10.278,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T24",
+      "label": "T02-17",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -5.261,
+        "y": 0.972,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T25",
+      "label": "T02-18",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 28.489,
+        "y": -24.528,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T26",
+      "label": "T02-19",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -11.261,
+        "y": 0.222,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T27",
+      "label": "T02-20",
+      "role": "terminal",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -5.261,
+        "y": -10.278,
+        "z": 5.2
+      }
+    },
+    {
+      "address": "T28",
+      "label": "T03-01",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 4.719,
+        "y": 1.382,
+        "z": 8
+      }
+    },
+    {
+      "address": "T29",
+      "label": "T03-02",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -17.031,
+        "y": 1.382,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2A",
+      "label": "T03-03",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -5.158,
+        "y": -24.091,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2B",
+      "label": "T03-04",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -18.531,
+        "y": -24.868,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2C",
+      "label": "T03-05",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 32.469,
+        "y": -30.868,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2D",
+      "label": "T03-06",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 4.719,
+        "y": -10.618,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2E",
+      "label": "T03-07",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 8.912,
+        "y": -19.748,
+        "z": 8
+      }
+    },
+    {
+      "address": "T2F",
+      "label": "T03-08",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -2.031,
+        "y": -24.868,
+        "z": 8
+      }
+    },
+    {
+      "address": "T30",
+      "label": "T03-09",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 19.719,
+        "y": -27.118,
+        "z": 8
+      }
+    },
+    {
+      "address": "T31",
+      "label": "T03-10",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 15.969,
+        "y": -18.118,
+        "z": 8
+      }
+    },
+    {
+      "address": "T32",
+      "label": "T03-11",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -15.531,
+        "y": -16.618,
+        "z": 8
+      }
+    },
+    {
+      "address": "T33",
+      "label": "T03-12",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -10.281,
+        "y": -23.368,
+        "z": 8
+      }
+    },
+    {
+      "address": "T34",
+      "label": "T03-13",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -12.531,
+        "y": -7.618,
+        "z": 8
+      }
+    },
+    {
+      "address": "T35",
+      "label": "T03-14",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 33.969,
+        "y": -21.868,
+        "z": 8
+      }
+    },
+    {
+      "address": "T36",
+      "label": "T03-15",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 3.219,
+        "y": -18.868,
+        "z": 8
+      }
+    },
+    {
+      "address": "T37",
+      "label": "T03-16",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -2.031,
+        "y": -9.118,
+        "z": 8
+      }
+    },
+    {
+      "address": "T38",
+      "label": "T03-17",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 27.219,
+        "y": -26.368,
+        "z": 8
+      }
+    },
+    {
+      "address": "T39",
+      "label": "T03-18",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 9.219,
+        "y": -16.618,
+        "z": 8
+      }
+    },
+    {
+      "address": "T3A",
+      "label": "T03-19",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 2.469,
+        "y": -4.618,
+        "z": 8
+      }
+    },
+    {
+      "address": "T3B",
+      "label": "T03-20",
+      "role": "terminal",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -11.031,
+        "y": -0.118,
+        "z": 8
+      }
+    },
+    {
+      "address": "T3C",
+      "label": "T04-01",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 4.199,
+        "y": 1.042,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T3D",
+      "label": "T04-02",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -17.551,
+        "y": 1.042,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T3E",
+      "label": "T04-03",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 7.949,
+        "y": -23.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T3F",
+      "label": "T04-04",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 32.699,
+        "y": -30.458,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T40",
+      "label": "T04-05",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -19.051,
+        "y": -24.458,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T41",
+      "label": "T04-06",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 3.449,
+        "y": -11.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T42",
+      "label": "T04-07",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -7.051,
+        "y": -4.958,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T43",
+      "label": "T04-08",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 17.699,
+        "y": -26.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T44",
+      "label": "T04-09",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 34.199,
+        "y": -20.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T45",
+      "label": "T04-10",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -1.801,
+        "y": -24.458,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T46",
+      "label": "T04-11",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 14.699,
+        "y": -17.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T47",
+      "label": "T04-12",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -13.051,
+        "y": -10.208,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T48",
+      "label": "T04-13",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -10.801,
+        "y": -24.458,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T49",
+      "label": "T04-14",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -16.801,
+        "y": -16.958,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4A",
+      "label": "T04-15",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 25.949,
+        "y": -26.708,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4B",
+      "label": "T04-16",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -3.301,
+        "y": 1.042,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4C",
+      "label": "T04-17",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 0.449,
+        "y": -4.958,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4D",
+      "label": "T04-18",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -1.051,
+        "y": -16.958,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4E",
+      "label": "T04-19",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -10.801,
+        "y": 1.042,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "T4F",
+      "label": "T04-20",
+      "role": "terminal",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 7.949,
+        "y": -16.958,
+        "z": 10.8
+      }
+    },
+    {
+      "address": "P11",
+      "label": "EDGE-05",
+      "role": "edge_router",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 11.084,
+        "y": -19.15,
+        "z": 14.2
+      }
+    },
+    {
+      "address": "T50",
+      "label": "T05-01",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -17.321,
+        "y": 1.452,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T51",
+      "label": "T05-02",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 2.179,
+        "y": 1.452,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T52",
+      "label": "T05-03",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -18.821,
+        "y": -24.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T53",
+      "label": "T05-04",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 32.179,
+        "y": -30.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T54",
+      "label": "T05-05",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 16.429,
+        "y": -26.298,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T55",
+      "label": "T05-06",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -0.071,
+        "y": -24.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T56",
+      "label": "T05-07",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -7.571,
+        "y": -4.548,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T57",
+      "label": "T05-08",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -0.071,
+        "y": -11.298,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T58",
+      "label": "T05-09",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -17.321,
+        "y": -16.548,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T59",
+      "label": "T05-10",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -10.571,
+        "y": -24.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5A",
+      "label": "T05-11",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 24.679,
+        "y": -27.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5B",
+      "label": "T05-12",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 18.679,
+        "y": -18.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5C",
+      "label": "T05-13",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 33.679,
+        "y": -22.548,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5D",
+      "label": "T05-14",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 7.429,
+        "y": -24.048,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5E",
+      "label": "T05-15",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -12.821,
+        "y": -10.548,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T5F",
+      "label": "T05-16",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 4.429,
+        "y": -5.298,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T60",
+      "label": "T05-17",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 1.429,
+        "y": -18.048,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T61",
+      "label": "T05-18",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -4.571,
+        "y": 1.452,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T62",
+      "label": "T05-19",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -11.321,
+        "y": 0.702,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T63",
+      "label": "T05-20",
+      "role": "terminal",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -5.321,
+        "y": -21.798,
+        "z": 13.6
+      }
+    },
+    {
+      "address": "T64",
+      "label": "T06-01",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 4.659,
+        "y": 1.112,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T65",
+      "label": "T06-02",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -17.091,
+        "y": 1.112,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T66",
+      "label": "T06-03",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 7.659,
+        "y": -23.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T67",
+      "label": "T06-04",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -18.591,
+        "y": -24.388,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T68",
+      "label": "T06-05",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 32.409,
+        "y": -31.138,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T69",
+      "label": "T06-06",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 4.659,
+        "y": -10.888,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6A",
+      "label": "T06-07",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -5.841,
+        "y": -3.388,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6B",
+      "label": "T06-08",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -2.841,
+        "y": -24.388,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6C",
+      "label": "T06-09",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 17.409,
+        "y": -26.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6D",
+      "label": "T06-10",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 33.909,
+        "y": -20.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6E",
+      "label": "T06-11",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 14.409,
+        "y": -17.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T6F",
+      "label": "T06-12",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -14.841,
+        "y": -16.888,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T70",
+      "label": "T06-13",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 25.659,
+        "y": -26.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T71",
+      "label": "T06-14",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -12.591,
+        "y": -9.388,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T72",
+      "label": "T06-15",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 0.909,
+        "y": -17.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T73",
+      "label": "T06-16",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -11.091,
+        "y": -23.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T74",
+      "label": "T06-17",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -2.091,
+        "y": -9.388,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T75",
+      "label": "T06-18",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 7.659,
+        "y": -16.888,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T76",
+      "label": "T06-19",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 2.409,
+        "y": -4.888,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T77",
+      "label": "T06-20",
+      "role": "terminal",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -11.841,
+        "y": -2.638,
+        "z": 16.4
+      }
+    },
+    {
+      "address": "T78",
+      "label": "T07-01",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 4.139,
+        "y": 1.522,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T79",
+      "label": "T07-02",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -16.861,
+        "y": 1.522,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7A",
+      "label": "T07-03",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 8.639,
+        "y": -23.978,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7B",
+      "label": "T07-04",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 32.639,
+        "y": -30.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7C",
+      "label": "T07-05",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -19.111,
+        "y": -24.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7D",
+      "label": "T07-06",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 3.389,
+        "y": -11.978,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7E",
+      "label": "T07-07",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -7.111,
+        "y": -4.478,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T7F",
+      "label": "T07-08",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 20.639,
+        "y": -27.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T80",
+      "label": "T07-09",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -1.861,
+        "y": -24.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T81",
+      "label": "T07-10",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 16.889,
+        "y": -18.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T82",
+      "label": "T07-11",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -17.611,
+        "y": -16.478,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T83",
+      "label": "T07-12",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -10.861,
+        "y": -24.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T84",
+      "label": "T07-13",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -13.111,
+        "y": -9.728,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T85",
+      "label": "T07-14",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 34.139,
+        "y": -20.978,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T86",
+      "label": "T07-15",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 9.389,
+        "y": -16.478,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T87",
+      "label": "T07-16",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 0.389,
+        "y": -5.228,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T88",
+      "label": "T07-17",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -3.361,
+        "y": 1.522,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T89",
+      "label": "T07-18",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -1.111,
+        "y": -17.228,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T8A",
+      "label": "T07-19",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 27.389,
+        "y": -26.228,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "T8B",
+      "label": "T07-20",
+      "role": "terminal",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -4.861,
+        "y": -11.228,
+        "z": 19.2
+      }
+    },
+    {
+      "address": "P12",
+      "label": "EDGE-08",
+      "role": "edge_router",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 11.177,
+        "y": -19.261,
+        "z": 22.6
+      }
+    },
+    {
+      "address": "T8C",
+      "label": "T08-01",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -17.381,
+        "y": 1.182,
+        "z": 22
+      }
+    },
+    {
+      "address": "T8D",
+      "label": "T08-02",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 2.119,
+        "y": 1.182,
+        "z": 22
+      }
+    },
+    {
+      "address": "T8E",
+      "label": "T08-03",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 32.119,
+        "y": -31.068,
+        "z": 22
+      }
+    },
+    {
+      "address": "T8F",
+      "label": "T08-04",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -18.881,
+        "y": -24.318,
+        "z": 22
+      }
+    },
+    {
+      "address": "T90",
+      "label": "T08-05",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 17.119,
+        "y": -26.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T91",
+      "label": "T08-06",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -7.631,
+        "y": -4.818,
+        "z": 22
+      }
+    },
+    {
+      "address": "T92",
+      "label": "T08-07",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -0.131,
+        "y": -24.318,
+        "z": 22
+      }
+    },
+    {
+      "address": "T93",
+      "label": "T08-08",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -0.131,
+        "y": -11.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T94",
+      "label": "T08-09",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 16.369,
+        "y": -18.318,
+        "z": 22
+      }
+    },
+    {
+      "address": "T95",
+      "label": "T08-10",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 25.369,
+        "y": -26.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T96",
+      "label": "T08-11",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 33.619,
+        "y": -22.818,
+        "z": 22
+      }
+    },
+    {
+      "address": "T97",
+      "label": "T08-12",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -16.631,
+        "y": -16.818,
+        "z": 22
+      }
+    },
+    {
+      "address": "T98",
+      "label": "T08-13",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -10.631,
+        "y": -24.318,
+        "z": 22
+      }
+    },
+    {
+      "address": "T99",
+      "label": "T08-14",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -12.881,
+        "y": -10.068,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9A",
+      "label": "T08-15",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 4.369,
+        "y": -5.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9B",
+      "label": "T08-16",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 9.619,
+        "y": -23.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9C",
+      "label": "T08-17",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -4.631,
+        "y": 1.182,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9D",
+      "label": "T08-18",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -1.631,
+        "y": -17.568,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9E",
+      "label": "T08-19",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -11.381,
+        "y": 0.432,
+        "z": 22
+      }
+    },
+    {
+      "address": "T9F",
+      "label": "T08-20",
+      "role": "terminal",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 21.619,
+        "y": -21.318,
+        "z": 22
+      }
+    },
+    {
+      "address": "TA0",
+      "label": "T09-01",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 4.599,
+        "y": 1.592,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA1",
+      "label": "T09-02",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -17.151,
+        "y": 1.592,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA2",
+      "label": "T09-03",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 9.099,
+        "y": -23.908,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA3",
+      "label": "T09-04",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -18.651,
+        "y": -24.658,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA4",
+      "label": "T09-05",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 32.349,
+        "y": -30.658,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA5",
+      "label": "T09-06",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 4.599,
+        "y": -10.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA6",
+      "label": "T09-07",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -5.901,
+        "y": -2.908,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA7",
+      "label": "T09-08",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -2.151,
+        "y": -24.658,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA8",
+      "label": "T09-09",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 20.349,
+        "y": -27.658,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TA9",
+      "label": "T09-10",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 17.349,
+        "y": -18.658,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAA",
+      "label": "T09-11",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -15.651,
+        "y": -16.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAB",
+      "label": "T09-12",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -10.401,
+        "y": -23.158,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAC",
+      "label": "T09-13",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -12.651,
+        "y": -7.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAD",
+      "label": "T09-14",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 33.849,
+        "y": -22.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAE",
+      "label": "T09-15",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 0.849,
+        "y": -17.158,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TAF",
+      "label": "T09-16",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 9.849,
+        "y": -16.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TB0",
+      "label": "T09-17",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -2.151,
+        "y": -8.908,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TB1",
+      "label": "T09-18",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 27.099,
+        "y": -26.158,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TB2",
+      "label": "T09-19",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 2.349,
+        "y": -4.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "TB3",
+      "label": "T09-20",
+      "role": "terminal",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -11.901,
+        "y": -1.408,
+        "z": 24.8
+      }
+    },
+    {
+      "address": "P13",
+      "label": "EDGE-10",
+      "role": "edge_router",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 11.149,
+        "y": -19.527,
+        "z": 28.2
+      }
+    },
+    {
+      "address": "TB4",
+      "label": "T10-01",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 4.079,
+        "y": 1.252,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TB5",
+      "label": "T10-02",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -19.171,
+        "y": -24.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TB6",
+      "label": "T10-03",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -16.921,
+        "y": 1.252,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TB7",
+      "label": "T10-04",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -2.671,
+        "y": -24.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TB8",
+      "label": "T10-05",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 32.579,
+        "y": -30.998,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TB9",
+      "label": "T10-06",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 16.829,
+        "y": -26.498,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBA",
+      "label": "T10-07",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -6.421,
+        "y": -0.998,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBB",
+      "label": "T10-08",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 1.079,
+        "y": -9.998,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBC",
+      "label": "T10-09",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -10.921,
+        "y": -21.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBD",
+      "label": "T10-10",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 25.079,
+        "y": -27.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBE",
+      "label": "T10-11",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 16.829,
+        "y": -18.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TBF",
+      "label": "T10-12",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 34.079,
+        "y": -21.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC0",
+      "label": "T10-13",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -13.171,
+        "y": -5.498,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC1",
+      "label": "T10-14",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -17.671,
+        "y": -16.748,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC2",
+      "label": "T10-15",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 4.829,
+        "y": -23.498,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC3",
+      "label": "T10-16",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -2.671,
+        "y": -16.748,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC4",
+      "label": "T10-17",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 11.579,
+        "y": -22.748,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC5",
+      "label": "T10-18",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -0.421,
+        "y": -3.248,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC6",
+      "label": "T10-19",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -5.671,
+        "y": -6.998,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "TC7",
+      "label": "T10-20",
+      "role": "terminal",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 21.329,
+        "y": -22.748,
+        "z": 27.6
+      }
+    },
+    {
+      "address": "P14",
+      "label": "엣지 라우터-P14",
+      "role": "edge_router",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 11.488,
+        "y": -17.272,
+        "z": 2.7
+      }
+    },
+    {
+      "address": "P15",
+      "label": "엣지 라우터-P15",
+      "role": "edge_router",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": -9.638,
+        "y": -13.765,
+        "z": 2.7
+      }
+    },
+    {
+      "address": "P16",
+      "label": "엣지 라우터-P16",
+      "role": "edge_router",
+      "floor": "1F S.L",
+      "floor_number": 1,
+      "position_m": {
+        "x": 26.146,
+        "y": -15.441,
+        "z": 2.7
+      }
+    },
+    {
+      "address": "P10",
+      "label": "엣지 라우터-P10",
+      "role": "edge_router",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 11.113,
+        "y": -19.417,
+        "z": 5.8
+      }
+    },
+    {
+      "address": "P17",
+      "label": "엣지 라우터-P17",
+      "role": "edge_router",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": 26.126,
+        "y": -15.275,
+        "z": 5.8
+      }
+    },
+    {
+      "address": "P18",
+      "label": "엣지 라우터-P18",
+      "role": "edge_router",
+      "floor": "2F S.L",
+      "floor_number": 2,
+      "position_m": {
+        "x": -9.827,
+        "y": -13.783,
+        "z": 5.8
+      }
+    },
+    {
+      "address": "P19",
+      "label": "엣지 라우터-P19",
+      "role": "edge_router",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": -9.735,
+        "y": -14.157,
+        "z": 8.6
+      }
+    },
+    {
+      "address": "P1A",
+      "label": "엣지 라우터-P1A",
+      "role": "edge_router",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 11.079,
+        "y": -19.373,
+        "z": 8.6
+      }
+    },
+    {
+      "address": "P1B",
+      "label": "엣지 라우터-P1B",
+      "role": "edge_router",
+      "floor": "3F S.L",
+      "floor_number": 3,
+      "position_m": {
+        "x": 25.996,
+        "y": -15.881,
+        "z": 8.6
+      }
+    },
+    {
+      "address": "P1C",
+      "label": "엣지 라우터-P1C",
+      "role": "edge_router",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": -9.922,
+        "y": -14.12,
+        "z": 11.4
+      }
+    },
+    {
+      "address": "P1D",
+      "label": "엣지 라우터-P1D",
+      "role": "edge_router",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 11.018,
+        "y": -19.043,
+        "z": 11.4
+      }
+    },
+    {
+      "address": "P1E",
+      "label": "엣지 라우터-P1E",
+      "role": "edge_router",
+      "floor": "4F S.L",
+      "floor_number": 4,
+      "position_m": {
+        "x": 26.133,
+        "y": -15.72,
+        "z": 11.4
+      }
+    },
+    {
+      "address": "P1F",
+      "label": "엣지 라우터-P1F",
+      "role": "edge_router",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": -10.032,
+        "y": -13.597,
+        "z": 14.2
+      }
+    },
+    {
+      "address": "P20",
+      "label": "엣지 라우터-P20",
+      "role": "edge_router",
+      "floor": "5F S.L",
+      "floor_number": 5,
+      "position_m": {
+        "x": 26.236,
+        "y": -15.747,
+        "z": 14.2
+      }
+    },
+    {
+      "address": "P21",
+      "label": "엣지 라우터-P21",
+      "role": "edge_router",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": -9.974,
+        "y": -13.997,
+        "z": 17
+      }
+    },
+    {
+      "address": "P22",
+      "label": "엣지 라우터-P22",
+      "role": "edge_router",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 11.228,
+        "y": -19.45,
+        "z": 17
+      }
+    },
+    {
+      "address": "P23",
+      "label": "엣지 라우터-P23",
+      "role": "edge_router",
+      "floor": "6F S.L",
+      "floor_number": 6,
+      "position_m": {
+        "x": 26.103,
+        "y": -15.91,
+        "z": 17
+      }
+    },
+    {
+      "address": "P24",
+      "label": "엣지 라우터-P24",
+      "role": "edge_router",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": -9.828,
+        "y": -14.163,
+        "z": 19.8
+      }
+    },
+    {
+      "address": "P25",
+      "label": "엣지 라우터-P25",
+      "role": "edge_router",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 11.078,
+        "y": -19.868,
+        "z": 19.8
+      }
+    },
+    {
+      "address": "P26",
+      "label": "엣지 라우터-P26",
+      "role": "edge_router",
+      "floor": "7F S.L",
+      "floor_number": 7,
+      "position_m": {
+        "x": 26.275,
+        "y": -15.84,
+        "z": 19.8
+      }
+    },
+    {
+      "address": "P27",
+      "label": "엣지 라우터-P27",
+      "role": "edge_router",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": -9.799,
+        "y": -14.032,
+        "z": 22.6
+      }
+    },
+    {
+      "address": "P28",
+      "label": "엣지 라우터-P28",
+      "role": "edge_router",
+      "floor": "8F S.L",
+      "floor_number": 8,
+      "position_m": {
+        "x": 25.862,
+        "y": -15.865,
+        "z": 22.6
+      }
+    },
+    {
+      "address": "P29",
+      "label": "엣지 라우터-P29",
+      "role": "edge_router",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": -9.639,
+        "y": -13.844,
+        "z": 25.4
+      }
+    },
+    {
+      "address": "P2A",
+      "label": "엣지 라우터-P2A",
+      "role": "edge_router",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 11.235,
+        "y": -19.453,
+        "z": 25.4
+      }
+    },
+    {
+      "address": "P2B",
+      "label": "엣지 라우터-P2B",
+      "role": "edge_router",
+      "floor": "9F S.L",
+      "floor_number": 9,
+      "position_m": {
+        "x": 26.096,
+        "y": -15.968,
+        "z": 25.4
+      }
+    },
+    {
+      "address": "P2C",
+      "label": "엣지 라우터-P2C",
+      "role": "edge_router",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": 26.055,
+        "y": -15.659,
+        "z": 28.2
+      }
+    },
+    {
+      "address": "P2D",
+      "label": "엣지 라우터-P2D",
+      "role": "edge_router",
+      "floor": "10F S.L",
+      "floor_number": 10,
+      "position_m": {
+        "x": -9.719,
+        "y": -14.153,
+        "z": 28.2
+      }
+    },
+    {
+      "address": "P30",
+      "label": "EDGE-B3-33",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 17.967,
+        "y": -100.364,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "TC8",
+      "label": "TB3-01",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 29.967,
+        "y": -59.114,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TC9",
+      "label": "TB3-02",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -33.033,
+        "y": -34.364,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCA",
+      "label": "TB3-03",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 5.967,
+        "y": -41.114,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCB",
+      "label": "TB3-04",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 8.217,
+        "y": -74.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCC",
+      "label": "TB3-05",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 36.717,
+        "y": -36.614,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCD",
+      "label": "TB3-06",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -14.283,
+        "y": -42.614,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCE",
+      "label": "TB3-07",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 8.967,
+        "y": -23.114,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TCF",
+      "label": "TB3-08",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 1.467,
+        "y": -58.364,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD0",
+      "label": "TB3-09",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 22.467,
+        "y": -83.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD1",
+      "label": "TB3-10",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -28.533,
+        "y": -50.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD2",
+      "label": "TB3-11",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -18.033,
+        "y": -26.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD3",
+      "label": "TB3-12",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 21.717,
+        "y": -44.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD4",
+      "label": "TB3-13",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -12.033,
+        "y": 0.886,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD5",
+      "label": "TB3-14",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 22.467,
+        "y": -29.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD6",
+      "label": "TB3-15",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 15.717,
+        "y": -62.114,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD7",
+      "label": "TB3-16",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -3.783,
+        "y": -29.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD8",
+      "label": "TB3-17",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -5.283,
+        "y": -71.864,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "TD9",
+      "label": "TB3-18",
+      "role": "terminal",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 9.717,
+        "y": -89.114,
+        "z": -10.29
+      }
+    },
+    {
+      "address": "P32",
+      "label": "EDGE-B2-35",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -9.735,
+        "y": -14.244,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P33",
+      "label": "EDGE-B2-36",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 25.819,
+        "y": -15.473,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P34",
+      "label": "EDGE-B2-37",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 17.701,
+        "y": -99.559,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "TDA",
+      "label": "TB2-01",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 28.951,
+        "y": -59.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TDB",
+      "label": "TB2-02",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -32.549,
+        "y": -35.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TDC",
+      "label": "TB2-03",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 5.701,
+        "y": -42.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TDD",
+      "label": "TB2-04",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 8.701,
+        "y": -75.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TDE",
+      "label": "TB2-05",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 35.701,
+        "y": -38.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TDF",
+      "label": "TB2-06",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 4.201,
+        "y": 0.941,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE0",
+      "label": "TB2-07",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -13.799,
+        "y": -44.059,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE1",
+      "label": "TB2-08",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 9.451,
+        "y": -23.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE2",
+      "label": "TB2-09",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 1.951,
+        "y": -59.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE3",
+      "label": "TB2-10",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -12.299,
+        "y": -0.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE4",
+      "label": "TB2-11",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -28.049,
+        "y": -51.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE5",
+      "label": "TB2-12",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -21.299,
+        "y": -23.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE6",
+      "label": "TB2-13",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 22.201,
+        "y": -83.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE7",
+      "label": "TB2-14",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 21.451,
+        "y": -45.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE8",
+      "label": "TB2-15",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -4.799,
+        "y": -31.309,
+        "z": -7
+      }
+    },
+    {
+      "address": "TE9",
+      "label": "TB2-16",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -4.799,
+        "y": -72.559,
+        "z": -7
+      }
+    },
+    {
+      "address": "TEA",
+      "label": "TB2-17",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 15.451,
+        "y": -62.809,
+        "z": -7
+      }
+    },
+    {
+      "address": "TEB",
+      "label": "TB2-18",
+      "role": "terminal",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 21.451,
+        "y": -31.309,
+        "z": -7
+      }
+    },
+    {
+      "address": "P36",
+      "label": "EDGE-B1-39",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -9.758,
+        "y": -13.895,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P37",
+      "label": "EDGE-B1-40",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 25.452,
+        "y": -15.611,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P38",
+      "label": "EDGE-B1-41",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 17.677,
+        "y": -99.544,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "TEC",
+      "label": "TB1-01",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 29.677,
+        "y": -59.794,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TED",
+      "label": "TB1-02",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -32.573,
+        "y": -33.544,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TEE",
+      "label": "TB1-03",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 4.927,
+        "y": -40.294,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TEF",
+      "label": "TB1-04",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 7.177,
+        "y": -74.794,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF0",
+      "label": "TB1-05",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 35.677,
+        "y": -38.794,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF1",
+      "label": "TB1-06",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -13.073,
+        "y": -31.294,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF2",
+      "label": "TB1-07",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 7.927,
+        "y": -21.544,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF3",
+      "label": "TB1-08",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 4.177,
+        "y": 0.956,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF4",
+      "label": "TB1-09",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 11.677,
+        "y": -57.544,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF5",
+      "label": "TB1-10",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 24.427,
+        "y": -78.544,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF6",
+      "label": "TB1-11",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -22.073,
+        "y": -46.294,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF7",
+      "label": "TB1-12",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 19.927,
+        "y": -33.544,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF8",
+      "label": "TB1-13",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -4.073,
+        "y": -53.044,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TF9",
+      "label": "TB1-14",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 22.177,
+        "y": -47.794,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TFA",
+      "label": "TB1-15",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -6.323,
+        "y": -71.794,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TFB",
+      "label": "TB1-16",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 9.427,
+        "y": -88.294,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TFC",
+      "label": "TB1-17",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -12.323,
+        "y": 0.956,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "TFD",
+      "label": "TB1-18",
+      "role": "terminal",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -19.073,
+        "y": -19.294,
+        "z": -3.7
+      }
+    },
+    {
+      "address": "P2E",
+      "label": "엣지 라우터 · 릴레이 겸용-P2E",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -9.747,
+        "y": -14.047,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P2F",
+      "label": "엣지 라우터 · 릴레이 겸용-P2F",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 11.367,
+        "y": -17.87,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P3A",
+      "label": "엣지 라우터 · 릴레이 겸용-P3A",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 25.636,
+        "y": -15.376,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P3B",
+      "label": "엣지 라우터 · 릴레이 겸용-P3B",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 11.407,
+        "y": -17.671,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P3C",
+      "label": "엣지 라우터 · 릴레이 겸용-P3C",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 11.338,
+        "y": -17.719,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P31",
+      "label": "엣지 라우터-P31",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -32.312,
+        "y": -28.153,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P35",
+      "label": "엣지 라우터-P35",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 32.976,
+        "y": -41.809,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P39",
+      "label": "엣지 라우터-P39",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": 3.982,
+        "y": -52.703,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P3D",
+      "label": "엣지 라우터-P3D",
+      "role": "edge_router",
+      "floor": "지하 1층",
+      "floor_number": -1,
+      "position_m": {
+        "x": -18.658,
+        "y": -57.976,
+        "z": -3.1
+      }
+    },
+    {
+      "address": "P3E",
+      "label": "엣지 라우터-P3E",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -16.03,
+        "y": -58.606,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P3F",
+      "label": "엣지 라우터-P3F",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": -31.747,
+        "y": -26.329,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P40",
+      "label": "엣지 라우터-P40",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 33.369,
+        "y": -39.54,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P41",
+      "label": "엣지 라우터-P41",
+      "role": "edge_router",
+      "floor": "지하 2층",
+      "floor_number": -2,
+      "position_m": {
+        "x": 1.642,
+        "y": -53.496,
+        "z": -6.4
+      }
+    },
+    {
+      "address": "P42",
+      "label": "엣지 라우터-P42",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -31.259,
+        "y": -25.985,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P43",
+      "label": "엣지 라우터-P43",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 35.72,
+        "y": -37.576,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P44",
+      "label": "엣지 라우터-P44",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": 6.156,
+        "y": -54.027,
+        "z": -9.69
+      }
+    },
+    {
+      "address": "P45",
+      "label": "엣지 라우터-P45",
+      "role": "edge_router",
+      "floor": "지하 3층",
+      "floor_number": -3,
+      "position_m": {
+        "x": -18.083,
+        "y": -55.808,
+        "z": -9.69
+      }
+    }
+  ]
+}

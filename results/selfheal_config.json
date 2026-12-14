@@ -1,0 +1,74 @@
+{
+  "schema": "gopher-v17-selfheal-config",
+  "product": "LoRa 재난통신 디지털 트윈 V17",
+  "lora": {
+    "frequency_mhz": 922.1,
+    "spreading_factor": 9,
+    "bandwidth_khz": 125,
+    "coding_rate": "4/6",
+    "preamble_symbols": 8,
+    "explicit_header": true,
+    "crc_enabled": false,
+    "low_data_rate_optimize": false,
+    "tx_power_dbm": 14,
+    "payload_bytes": 60,
+    "header_bytes": 16,
+    "basis": "V16 ns-3 실험 조건과 동일(config/scenarios/101-building-obstacle-sweep.json, 시뮬레이터 m_txParams)"
+  },
+  "propagation": {
+    "reference_loss_db_at_1m": 31.7,
+    "path_loss_exponent": 2.35,
+    "shadow_sigma_db": 8,
+    "receiver_sensitivity_dbm": -129,
+    "concrete_epsilon_real": 5.24,
+    "concrete_conductivity_c": 0.0462,
+    "concrete_conductivity_d": 0.7822,
+    "basis": "V16과 동일. 평균 RSSI = Tx − [L1m + 10·n·log10(d) + A_concrete·(벽+바닥 통과두께)], A_concrete = 1636·σ/√ε′, σ = c·f_GHz^d (ITU-R P.2040-4). 수신마다 N(0, σ_shadow) 음영을 더해 수신 감도와 비교"
+  },
+  "mesh": {
+    "ttl": 3,
+    "terminal_relays": false,
+    "direct_max_distance_m": 15,
+    "direct_min_mean_rssi_dbm": -80,
+    "direct_max_floor_gap": 0,
+    "direct_max_walls": 1,
+    "direct_max_slabs": 0,
+    "two_hop_max_source_to_dest_edge_m": 45,
+    "two_hop_min_source_to_dest_edge_rssi_dbm": -95,
+    "far_distance_m": 45,
+    "far_floor_gap": 2,
+    "access_edge_min_mean_rssi_dbm": -110,
+    "forward_backoff_ms": {
+      "base": 45,
+      "span": 160
+    },
+    "basis": "V16 ns-3 시뮬레이터의 목적지 지향 경로 규칙(PlanRouteTo)과 중계 backoff 식 45 + (노드번호·37 + 패킷번호·17) mod 160 ms를 그대로 사용"
+  },
+  "traffic": {
+    "packet_interval_s": 2,
+    "warmup_packets": 3,
+    "start_time_s": 1,
+    "basis": "송신 주기는 V16 ns-3 값과 동일: max(2.0 s, 3 × ToA × 1.3 = 1.953 s) = 2.0 s. 장애 전 정상 상태 확인용으로 3패킷을 먼저 보냄"
+  },
+  "recovery": {
+    "rule": "hop별 ACK 타임아웃 → 경로 오류 통지 → 신호 세기 우선으로 다음 hop을 다시 골라 재전송",
+    "ack_payload_bytes": 0,
+    "ack_guard_symbols": 12.25,
+    "same_hop_retries": 0,
+    "max_failover_per_hop": 2,
+    "route_error_notify": true,
+    "failover_selection": "link-margin",
+    "failover_min_margin_sigma": 2,
+    "distinguish_weak_links": true,
+    "recovery_limit_s": 6,
+    "basis": "ACK는 헤더(16바이트)만 담은 프레임. ACK 타임아웃 = ACK 전송 시간 + 여유(프리앰블 1개 길이 = 12.25 심볼). 타임아웃이 나면 같은 이웃에 다시 보내지 않고(same_hop_retries=0) 응답 없는 이웃을 빼고 다음 hop을 다시 고름. hop당 우회는 최대 2번. 타임아웃을 낸 노드는 헤더만 담은 통지 프레임(ACK와 같은 길이)을 지나온 경로를 거슬러 출발 단말까지 보내고 이어서 우회 재전송함(route_error_notify). 장애를 아는 노드는 모든 링크의 평균 RSSI가 수신 감도 + 2σ 이상인 경로 중 hop이 가장 적은 것을 고름(failover_selection=link-margin). 평균 RSSI가 수신 감도 + 2σ 이상인 링크에서 응답이 없으면 노드 장애로, 그보다 약한 링크에서 응답이 없으면 그 링크만 불량으로 기록함(distinguish_weak_links). 회복 제한 시간은 송신 주기 3번(6.0 s). 모든 시간 값은 SF·대역폭에서 계산한 전송 시간에서 나오며 3초 기준에 맞춰 조정한 값이 아님"
+  },
+  "test": {
+    "default_repeats": 30,
+    "pass_mean_recovery_s": 3,
+    "max_pair_draws": 200,
+    "require_bypass_path": true,
+    "pair_condition": "중계 엣지를 거치는 쌍이고, 정상 상태에서 목적지 수신이 확인되며, 고른 장애 노드를 빼고도 모든 링크의 평균 RSSI가 수신 감도 + 2σ 이상인 TTL 이내 경로가 있는 쌍만 시험한다. 조건에 맞지 않는 쌍은 같은 시드 안에서 다시 추첨하고 횟수와 사유를 결과에 남긴다",
+    "seed_rule": "회차 k의 시드 = 시작 시드 N + k"
+  }
+}
