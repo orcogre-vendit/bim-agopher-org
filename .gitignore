@@ -1,0 +1,7 @@
+# S3에서 내려받는 대용량 자산(각 254MB, v16과 v17이 동일). tools/fetch-assets.sh 로 복원한다.
+/v16/assets/
+/v17/assets/
+
+.DS_Store
+.omc/
+node_modules/
