@@ -39,13 +39,15 @@ async function selftest(win) {
     const until = async (test, ms) => { const end = Date.now() + ms; while (Date.now() < end) { if (test()) return true; await wait(200); } return false; };
     const runBtn = document.getElementById('shRun');
     if (!await until(() => !runBtn.disabled && document.getElementById('loading').hidden !== false, 60000)) return { error: 'not ready' };
-    document.getElementById('shSeed').value = '${process.env.SELFTEST_SEED || 1}';
+    const auto = document.getElementById('shAutoSeed');
+    const fixed = '${process.env.SELFTEST_SEED || ''}';
+    if (fixed) { auto.checked = false; auto.dispatchEvent(new Event('change')); document.getElementById('shSeed').value = fixed; }
     runBtn.click();
     if (!await until(() => window.gopherSelfheal.state.result && !window.gopherSelfheal.state.running, 120000)) return { error: 'run timeout' };
     const r = window.gopherSelfheal.state.result;
     document.querySelector('#shRows tr[data-round]').click();
     await wait(1500);
-    return { bodyHash: r.bodyHash, summary: r.summary, csvTail: r.csv.trimEnd().split('\\r\\n').slice(-6), drawerHidden: document.getElementById('selfhealDrawer').hidden, program: window.gopherProgram };
+    return { autoSeed: auto.checked, startSeed: document.getElementById('shSeed').value, bodyHash: r.bodyHash, summary: r.summary, csvTail: r.csv.trimEnd().split('\\r\\n').slice(-6), drawerHidden: document.getElementById('selfhealDrawer').hidden, program: window.gopherProgram };
   })()`);
   const image = await win.webContents.capturePage();
   fs.writeFileSync(path.join(outDir, 'selftest.png'), image.toPNG());

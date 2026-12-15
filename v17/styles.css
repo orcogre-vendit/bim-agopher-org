@@ -689,3 +689,7 @@ button.danger:hover { background: rgba(151,48,65,.9); }
 .sh-table td.sh-success{color:var(--green);font-weight:700}.sh-table td.sh-failure{color:var(--red);font-weight:700}
 .sh-table td.sh-failed-node{color:#ff8a98;font-weight:700}
 @media (max-width:1500px){.sh-inputs{grid-template-columns:1fr}.sh-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-summary .sh-verdict{grid-column:1/-1;padding:10px}}
+
+.sh-check{flex-direction:row !important;align-items:center;gap:7px !important;padding-bottom:9px;cursor:pointer}
+.sh-check input{width:auto !important;margin:0}
+#shSeed.sh-auto{opacity:.72;cursor:default}

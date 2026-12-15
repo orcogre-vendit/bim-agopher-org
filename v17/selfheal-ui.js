@@ -8,7 +8,7 @@ const el = Object.fromEntries([
   'openSelfheal', 'closeSelfheal', 'selfhealDrawer', 'resultsDrawer',
   'shLayoutName', 'shLayoutFile', 'shLayoutExport', 'shCountTotal', 'shCountTerminal', 'shCountEdge', 'shLayoutHash',
   'shObstacleHash', 'shObstacleCheck', 'shConfigName', 'shConfigFile', 'shConfigExport', 'shConfigList', 'shConfigHash',
-  'shInputError', 'shRepeats', 'shSeed', 'shRun', 'shProgressBar', 'shProgressText', 'shCriterion', 'shVerdict',
+  'shInputError', 'shRepeats', 'shSeed', 'shAutoSeed', 'shRun', 'shProgressBar', 'shProgressText', 'shCriterion', 'shVerdict',
   'shSumRuns', 'shSumSuccess', 'shSumMean', 'shSumMin', 'shSumMax', 'shCsv', 'shResultHash', 'shRunAt', 'shRows'
 ].map(id => [id, $(id)]));
 
@@ -178,6 +178,9 @@ function showTrialIn3d(trial) {
 async function run() {
   if (state.running || !state.model) return;
   const repeats = Number(el.shRepeats.value);
+  // 자동 생성이 켜져 있으면 실행할 때마다 새 시작 시드를 뽑아 입력 칸에 적는다.
+  // 이 값은 어떤 시험을 할지 고르는 데만 쓰이고 결과 파일에 남으므로, 같은 값을 직접 넣으면 같은 결과가 재현된다.
+  if (el.shAutoSeed.checked) el.shSeed.value = String(1 + crypto.getRandomValues(new Uint32Array(1))[0] % 999999);
   const startSeed = Number(el.shSeed.value);
   if (!Number.isInteger(repeats) || repeats < 1 || repeats > 1000) { showError('반복 횟수는 1~1000 사이의 정수여야 합니다.'); return; }
   if (!Number.isInteger(startSeed) || Math.abs(startSeed) > 2000000000) { showError('시작 시드 N은 정수여야 합니다.'); return; }
@@ -185,7 +188,7 @@ async function run() {
   state.running = true;
   resetResult();
   el.shRows.innerHTML = '';
-  for (const control of [el.shRun, el.shRepeats, el.shSeed, el.shLayoutFile, el.shConfigFile]) control.disabled = true;
+  for (const control of [el.shRun, el.shRepeats, el.shSeed, el.shAutoSeed, el.shLayoutFile, el.shConfigFile]) control.disabled = true;
   el.shVerdict.className = 'sh-verdict running'; el.shVerdict.textContent = '시험 중';
   // 화면 갱신만을 위한 대기다. 측정값은 시뮬레이션 시간이므로 이 대기와 무관하다.
   const pause = repeats <= 60 ? 120 : 0;
@@ -235,7 +238,7 @@ async function run() {
     console.error(error);
   } finally {
     state.running = false;
-    for (const control of [el.shRun, el.shRepeats, el.shSeed, el.shLayoutFile, el.shConfigFile]) control.disabled = false;
+    for (const control of [el.shRun, el.shRepeats, el.shSeed, el.shAutoSeed, el.shLayoutFile, el.shConfigFile]) control.disabled = false;
     el.shRun.disabled = !state.model;
   }
 }
@@ -289,6 +292,9 @@ el.shConfigFile.addEventListener('change', () => loadFile(el.shConfigFile, apply
 el.shLayoutExport.addEventListener('click', () => state.layoutText && download('layout_101.json', state.layoutText, 'application/json'));
 el.shConfigExport.addEventListener('click', () => state.configText && download('selfheal_config.json', state.configText, 'application/json'));
 el.shRun.addEventListener('click', run);
+const syncSeedMode = () => { el.shSeed.readOnly = el.shAutoSeed.checked; el.shSeed.classList.toggle('sh-auto', el.shAutoSeed.checked); };
+el.shAutoSeed.addEventListener('change', syncSeedMode);
+syncSeedMode();
 el.shCsv.addEventListener('click', () => state.result && download('selfheal_result.csv', state.result.csv, 'text/csv;charset=utf-8'));
 el.shRows.addEventListener('click', event => {
   const row = event.target.closest('tr[data-round]');

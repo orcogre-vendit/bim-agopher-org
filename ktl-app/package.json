@@ -1,7 +1,7 @@
 {
   "name": "lora-selfheal-test",
   "productName": "LoRa SelfHeal Test V17",
-  "version": "17.1.0",
+  "version": "17.1.1",
   "description": "LoRa 재난통신 디지털 트윈 V17 - 네트워크 자가회복 시간 시험 (오프라인 단일 앱)",
   "private": true,
   "main": "main.cjs",
