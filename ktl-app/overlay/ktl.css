@@ -1,0 +1,21 @@
+/* 단일 시험 앱: V16 통신성능 패널을 감추고 3D와 자가회복 시험 패널을 나란히 둔다. */
+body.ktl .left-panel,
+body.ktl .right-panel,
+body.ktl #openResults,
+body.ktl #openSelfheal,
+body.ktl #resultsDrawer,
+body.ktl #closeSelfheal,
+body.ktl #routeToast,
+body.ktl .topbar-meta .separator { display: none !important; }
+
+body.ktl .app-shell { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 62px minmax(0, 1fr) !important; height: 100vh !important; min-height: 0 !important; }
+body.ktl .topbar { grid-column: 1 !important; }
+body.ktl .viewer-area { display: grid; grid-template-columns: minmax(0, 1fr) clamp(560px, 46vw, 860px); }
+body.ktl #viewport { position: relative; inset: auto; grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; }
+body.ktl #loading { grid-column: 1; grid-row: 1; }
+body.ktl #selfhealDrawer { position: relative; inset: auto; grid-column: 2; grid-row: 1; min-height: 0; border-radius: 0; border-width: 0 0 0 1px; display: flex !important; }
+body.ktl .viewer-toolbar { left: 14px; top: 12px; }
+body.ktl .ktl-program { display: block; margin-top: 4px; color: #a9c3d8; font-size: 11px; font-weight: 500; word-break: break-all; user-select: text; }
+body.ktl .ktl-tools { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; z-index: 5; }
+body.ktl .ktl-tools button { padding: 7px 12px; border: 1px solid rgba(200,231,252,.38); border-radius: 7px; background: rgba(30,57,78,.96); color: #e6f1f9; font-size: 12px; cursor: pointer; }
+body.ktl .ktl-tools button:hover { background: rgba(48,84,112,.98); }

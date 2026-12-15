@@ -1,0 +1,27 @@
+{
+  "name": "lora-selfheal-test",
+  "productName": "LoRa SelfHeal Test V17",
+  "version": "17.1.0",
+  "description": "LoRa 재난통신 디지털 트윈 V17 - 네트워크 자가회복 시간 시험 (오프라인 단일 앱)",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "web": "node build-web.mjs",
+    "start": "node build-web.mjs && electron .",
+    "selftest": "node build-web.mjs && electron . --selftest",
+    "dist": "node build-web.mjs && electron-builder --mac zip --arm64 && electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "kr.co.vendit.lora-selfheal-test",
+    "files": ["main.cjs", "web/**/*", "package.json"],
+    "asar": true,
+    "directories": { "output": "dist" },
+    "artifactName": "LoRa-SelfHeal-Test-V17-${version}-${os}-${arch}.${ext}",
+    "mac": { "identity": null, "category": "public.app-category.utilities" },
+    "win": { "signAndEditExecutable": false }
+  }
+}

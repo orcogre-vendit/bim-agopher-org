@@ -743,8 +743,11 @@ export function buildCsvBody({ trials, summary, meta }) {
   return lines.join('\r\n') + '\r\n';
 }
 
-export function buildCsv(body, bodyHash, runAt) {
-  return '﻿' + body + `결과 본문 SHA-256(이 줄과 실행 시각 제외),${bodyHash}\r\n실행 시각,${runAt}\r\n`;
+// program: 시험 프로그램 식별 정보 [[항목, 값], ...]. 단일 시험 앱에서만 붙는다. 본문 해시 밖이다.
+export function buildCsv(body, bodyHash, runAt, program = []) {
+  const cell = value => (/[",\r\n]/.test(String(value)) ? `"${String(value).replace(/"/g, '""')}"` : String(value));
+  const extra = program.map(([label, value]) => `${cell(label)},${cell(value)}\r\n`).join('');
+  return '﻿' + body + `결과 본문 SHA-256(이 줄과 실행 시각 제외),${bodyHash}\r\n실행 시각,${runAt}\r\n` + extra;
 }
 
 export function pairConditionText(config) {

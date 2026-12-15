@@ -219,7 +219,7 @@ async function run() {
     const body = core.buildCsvBody({ trials, summary, meta });
     const bodyHash = await core.sha256Hex(body);
     const runAt = localIso(new Date());
-    state.result = { trials, summary, csv: core.buildCsv(body, bodyHash, runAt), bodyHash, runAt };
+    state.result = { trials, summary, csv: core.buildCsv(body, bodyHash, runAt, window.gopherProgram?.csvLines || []), bodyHash, runAt };
     summaryRow(summary);
     el.shVerdict.className = `sh-verdict ${summary.verdict === '합격' ? 'pass' : 'fail'}`;
     el.shVerdict.textContent = summary.verdict;
@@ -296,7 +296,8 @@ el.shRows.addEventListener('click', event => {
   const trial = state.result.trials.find(t => String(t.round) === row.dataset.round);
   if (!trial) return;
   showTrialIn3d(trial);
-  el.selfhealDrawer.hidden = true;
+  // 단일 시험 앱(body.ktl)은 3D와 시험 패널을 나란히 두므로 닫지 않는다.
+  if (!document.body.classList.contains('ktl')) el.selfhealDrawer.hidden = true;
 });
 
 // 자동 점검·시연용: 주소에 ?selfheal=1 을 붙이면 시험 메뉴를 바로 연다(실행은 누르지 않는다).

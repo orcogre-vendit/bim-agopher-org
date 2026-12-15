@@ -9,3 +9,8 @@ node_modules/
 /ns3-wasm/build/
 /ns3-wasm/*.log
 /ns3-wasm/dist/
+/ktl-app/node_modules/
+/ktl-app/web/
+/ktl-app/dist/
+/ktl-app/selftest.*
+/ktl-app/*.log
